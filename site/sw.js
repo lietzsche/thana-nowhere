@@ -1,4 +1,4 @@
-const CACHE_VERSION = "out-exhibition-v2";
+const CACHE_VERSION = "out-exhibition-v3";
 const CORE_SHELL = [
   "./",
   "./index.html",
@@ -77,7 +77,10 @@ self.addEventListener("fetch", (event) => {
             }
             return res;
           })
-          .catch(() => cached);
+          .catch((err) => {
+            if (cached) return cached;
+            throw err;
+          });
         return cached || networkFetch;
       })
     )
