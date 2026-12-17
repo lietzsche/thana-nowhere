@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OUT — Artist Statement | THANA</title>
+  <meta name="description" content="THANA 개인 사진전 《OUT》 아티스트 스테이트먼트(작가 노트). 내부 세계와 외부의 타자성, 물리적 매개(Through)와 유기(Throw)에 관한 에세이." />
+  <link rel="canonical" href="https://lietzsche.github.io/something/statement/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://lietzsche.github.io/something/statement/" />
+  <meta property="og:title" content="THANA : SOLO PROJECT 《OUT》 — Artist Statement" />
+  <meta property="og:description" content="Section 1. Through / Section 2. Throw — 작가 노트 전문 및 A4 인쇄용 PDF" />
+  <meta property="og:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THANA : SOLO PROJECT 《OUT》 — Artist Statement" />
+  <meta name="twitter:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #0e0e0e;
+      color: #edeae4;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(152, 30, 52, 0.22);
+      color: #121110;
+    }
+
+    .top-btn {
+      position: fixed;
+      top: max(0.75rem, env(safe-area-inset-top));
+      z-index: 50;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #c7c1ba;
+      text-decoration: none;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid #33302e;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .back-link {
+      left: max(0.75rem, env(safe-area-inset-left));
+      width: 44px;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .pdf-link {
+      right: max(0.75rem, env(safe-area-inset-right));
+      padding: 0 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    @media (hover: hover) {
+      .top-btn:hover {
+        color: #ffffff;
+        border-color: #8c857e;
+        background: #1a1918;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid #e4586e;
+      outline-offset: 3px;
+    }
+
+    main {
+      max-width: 56rem;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 4.5rem 1rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      background-color: #eae7e1;
+      color: #141312;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.62);
+      padding: clamp(1.25rem, 4.5vw, 3.35rem) clamp(1.1rem, 5vw, 3.75rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+      overflow-wrap: break-word;
+    }
+
+    .sheet :focus-visible {
+      outline-color: #141312;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #2f2c29;
+      padding-bottom: 0.65rem;
+      border-bottom: 1.5px solid #141312;
+    }
+
+    .hero-band {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      padding: 0.25rem 0 1rem;
+      border-bottom: 1px solid #c5c0b8;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(2.35rem, 5vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: #121110;
+    }
+
+    .hero-artist {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #121110;
+    }
+
+    .hero-sec {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #363330;
+    }
+
+    .crop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: -0.35rem;
+    }
+
+    .crop-tl {
+      width: 14px;
+      height: 14px;
+      border-top: 1.5px solid #141312;
+      border-left: 1.5px solid #141312;
+    }
+
+    .running-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #635e58;
+    }
+
+    .stmt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(1.75rem, 3.6vw, 2.75rem);
+      row-gap: 1.35rem;
+      padding: 0.25rem 0.35rem;
+      align-items: start;
+    }
+
+    .stmt-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .stmt-col-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 1.25rem;
+    }
+
+    .stmt-col-right-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .stmt-block p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.72;
+      font-weight: 430;
+      color: #181715;
+      text-wrap: pretty;
+      word-break: keep-all;
+    }
+
+    .stmt-block p + p {
+      margin-top: 0.75rem;
+    }
+
+    .stmt-num {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #635e58;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 0.3rem;
+    }
+
+    .mobile-only-continuation {
+      display: none;
+    }
+
+    .sig-row {
+      margin-top: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid #c5c0b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .sig-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #635e58;
+    }
+
+    .sig-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #121110;
+    }
+
+    .crop-bot {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .page-no {
+      font-size: 0.75rem;
+      color: #5d5852;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.06em;
+    }
+
+    .crop-br {
+      width: 14px;
+      height: 14px;
+      border-bottom: 1.5px solid #141312;
+      border-right: 1.5px solid #141312;
+    }
+
+    .bot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #b5b0a8;
+      font-size: 0.8rem;
+      color: #3a3734;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bot-meta a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+      text-decoration-color: #8c857d;
+    }
+
+    @media (max-width: 779px) {
+      main {
+        display: block;
+        padding: 4.25rem 0.75rem 2.25rem;
+      }
+      .stmt-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0;
+      }
+      .bot-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+      }
+      .desktop-only-continuation {
+        display: none;
+      }
+      .mobile-only-continuation {
+        display: block;
+      }
+      .stmt-block p {
+        font-size: 0.96875rem;
+        line-height: 1.76;
+        max-width: 65ch;
+      }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body { background: #eae7e1 !important; }
+      .top-btn { display: none !important; }
+      main { padding: 0 !important; max-width: none !important; min-height: 0 !important; }
+      .sheet { box-shadow: none !important; padding: 4mm !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="top-btn back-link" href="../" aria-label="메인 포스터 화면으로 돌아가기">←</a>
+  <a class="top-btn pdf-link" href="../assets/docs/artist-statement-1p.pdf" target="_blank" rel="noopener" aria-label="Artist Statement A4 PDF 원본 열기">PDF</a>
+
+  <main>
+    <article class="sheet">
+      <header>
+        <div class="top-meta">
+          <span>ARTIST STATEMENT / 작가 노트</span>
+          <span>FIRST SOLO PROJECT</span>
+        </div>
+        <div class="hero-band">
+          <div class="hero-left">
+            <h1 class="hero-title">OUT</h1>
+            <span class="hero-artist">THANA</span>
+          </div>
+          <span class="hero-sec">Section 1. Through / Section 2. Throw</span>
+        </div>
+      </header>
+
+      <div class="crop-top" aria-hidden="true">
+        <span class="crop-tl"></span>
+        <span class="running-tag">OUT / THANA</span>
+      </div>
+
+      <div class="stmt-grid">
+        <div class="stmt-col">
+          <section class="stmt-block" aria-label="작가 노트 01장">
+            <span class="stmt-num">01</span>
+            <p>주체는 현상 세계의 일부만을 선별하여 자신의 ‘내부 세계’로 수용한다. 경계 너머의 ‘외부 세계’는 주체의 통제로 환원되지 않는 미지의 영역이기에 본능적이고 무조건적인 공포를 촉발한다. 주체는 이를 회피하고자 자신이 선별한 내부 세계를 세계 전체와 동일시하며, 통제 밖에 놓인 외부 세계의 독자적 실재성을 부정하는 망상에 안주한다. 그러나 주체의 인식 여부나 역량의 한계, 혹은 직면하려는 의지와 무관하게 외부 세계는 절대적으로 실재한다. 결국 내부 세계란 주체가 자발적으로 축조해 스스로를 유폐시킨 거대한 인지적 감옥에 불과하다.</p>
+          </section>
+          <section class="stmt-block" aria-label="작가 노트 02장">
+            <span class="stmt-num">02</span>
+            <p>주체의 질서 안으로 결코 포섭될 수 없는 외부 세계의 본질은 곧 ‘타자성’이다. 닫힌 경계를 전제로 지탱되는 주체가 타자성을 온전히 수용하는 순간 그 경계는 파열하고 주체 또한 소멸에 이른다. 즉, 타자성은 모든 주체에게 예외 없이 공평하게 부과되는 유일한 필연성이자 절대성인 ‘죽음’과 일치한다. 죽음에 대한 공포가 생명체의 본능이듯, 외부 세계로부터 도피하고 타자성을 외면하려는 충동 또한 자기 보존에 매달리는 주체의 본능적 방어 기제다.</p>
+          </section>
+          <section class="stmt-block" aria-label="작가 노트 03장">
+            <span class="stmt-num">03</span>
+            <p>나의 작업은 바로 이 견고한 자기 보존의 성벽에 균열을 내는 데서 출발한다. 나는 예술이 주체의 합리화 기제와 자기기만을 지탱하는 정서적 위안물로 복무하기를 거부한다. 질서와 조화라는 허구적 감각으로 감옥의 내벽을 치장하는 대신 그 망상을 도려내기로 결단할 때, 창작은 필연적으로 내부 세계를 해체하고 바깥의 실재를 호출하는 행위가 된다. 그동안 이어온 회화 작업이 두껍게 쌓여 무기물적으로 굳어가는 안료의 물성을 통해 ‘죽음’의 실재를 수직적으로 파고들어 직시해 온 과정이었다면, 사진전 《OUT》은 물리적 ‘바깥’으로 시선을 돌림으로써 주체의 통제 밖에서 작동하는 외부의 실재성과 절대적 타자성을 수평적으로 채집한 기록이다.</p>
+          </section>
+          <section class="stmt-block" aria-label="작가 노트 04장">
+            <span class="stmt-num">04</span>
+            <p>주체가 이 통제 불가능한 외부와 대면할 때 작동하는 일차적 방어 기제는 ‘매개(THROUGH)’다. 현대 도시의 시선은 대상과 무방비로 마주하지 않으며, 오직 물리적 매개물들을 통해서만 작동한다. 투명 진열대, CCTV 모니터, 철조망, 유리창, 지하 터널 같은 일상적 경계들은 대상을 안전거리 너머에서 관음하고 통제하는 비대칭적 감시 장치다. 이 장치를 통과하는 순간 외부의 생명체와 풍경은 고유한 자율성을 거세당한 채, 관찰자의 시선 앞에서 일방적으로 분류되고 소비되는 무력한 구경거리로 전락한다.</p>
+            <p class="mobile-only-continuation">그러나 대상을 안전하게 박제하기 위해 세운 이 광학적 장벽은 역설적으로 시선의 주체마저 감각적 고립 속에 유폐시킨다. 바깥을 선명하게 장악하려 할수록 매개물의 얼룩과 굴절, 기계적 한계가 시야 전면에 개입하며 온전한 인식의 불가능성만을 폭로할 뿐이다.</p>
+          </section>
+        </div>
+
+        <div class="stmt-col-right">
+          <div class="stmt-col-right-inner">
+            <div class="stmt-block desktop-only-continuation">
+              <p>그러나 대상을 안전하게 박제하기 위해 세운 이 광학적 장벽은 역설적으로 시선의 주체마저 감각적 고립 속에 유폐시킨다. 바깥을 선명하게 장악하려 할수록 매개물의 얼룩과 굴절, 기계적 한계가 시야 전면에 개입하며 온전한 인식의 불가능성만을 폭로할 뿐이다.</p>
+            </div>
+          <section class="stmt-block" aria-label="작가 노트 05장">
+            <span class="stmt-num">05</span>
+            <p>이 선별적 시선 안으로 포섭되지 못하거나 기능적 맥락을 상실한 존재들은 가차 없이 내부 세계 바깥으로 ‘유기(THROW)’된다. 폐건물의 우편함, 장미밭 속 사무용 의자, 창고 외벽의 그림처럼 본래의 목적과 관계망으로부터 내던져진 사물들은 주변 환경과 끝내 융화되지 못한 채 기묘한 이질감을 뿜어내며 방치된다. 유기란 내부 세계의 합목적적 질서를 유지하기 위해 쓸모 다한 것들을 시야 밖으로 밀어내고 그 소멸을 방관하는 냉혹한 작동 방식이다. 따라서 주체의 가치 체계로부터 축출된 이 물질적 잔해들은 단순한 도시의 부산물이 아니라, 사회적 효용이 소진되는 순간 바깥으로 버려져 침묵 속에 마모되어야 하는 유한한 실존의 조건을 비추는 거울이 된다. 이처럼 정상성의 바깥으로 밀려난 유기된 사물들의 풍경은 제도권의 화이트 큐브 갤러리가 아닌 지하 서브컬처 클럽 ‘춘희’라는 공간과 맞물리며 비로소 완결된다. 규범적 일상이 은폐해 온 욕망과 정체성이 교차하는 장소 위에서, 도시가 내다 버린 파편들은 감춰진 실재가 표면으로 드러나는 아웃팅(Outing)의 심리적·실존적 긴장과 공명한다.</p>
+          </section>
+          <section class="stmt-block" aria-label="작가 노트 06장">
+            <span class="stmt-num">06</span>
+            <p>이미지를 생산하고 물질화하는 과정에서도 정상성의 규범을 벗어난 태도는 엄격하게 관철된다. 전문 촬영 장비와 작위적인 구도, 색감 보정을 전면 배제한 스마트폰 무보정 원본은 도덕적 연민이나 감상적 서사를 거세한 무표정한 시선(Deadpan)으로 대상을 평평하게 제시한다. 압축 노이즈와 깨진 픽셀이 날것 그대로 드러나도록 빛을 흡수하는 얇은 무광 종이 위에 인쇄하고, 보호용 액자 없이 벽면과 구조물에 거칠게 고정한 이미지들은 영구적인 장식품의 지위를 스스로 거부한다. 그러나 이처럼 철저하게 건조한 시선은 감상자에게 무감각한 관조를 요청하기 위함이 아니다. 날것의 폭력성과 소외를 품은 대상들을 신파적 윤색 없이 들이밀 때, 대상의 잠재된 파토스와 화면의 절대적 무표정 사이에서는 극단적인 긴장과 낙차가 발생한다. 정서적 완충지대가 완전히 제거된 그 공백 속에서, 감상자는 안락한 망상 뒤로 숨는 대신 도피 불가능한 외부의 실재와 정면으로 충돌하게 된다.</p>
+          </section>
+          </div>
+
+          <div class="sig-row">
+            <span class="sig-label">ARTIST SIGNATURE</span>
+            <span class="sig-name">THANA</span>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="crop-bot" aria-hidden="true">
+          <span class="page-no">1 / 1</span>
+          <span class="crop-br"></span>
+        </div>
+        <div class="bot-meta">
+          <span>2026. 12. 18 – 12. 24 &nbsp;|&nbsp; CHUNHEE, SEOUL</span>
+          <span>Inquiry: THANA (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</span>
+        </div>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

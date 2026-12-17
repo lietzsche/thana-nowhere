@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OUT — Portfolio Archive | THANA</title>
+  <meta name="description" content="THANA 개인 사진전 《OUT》 출품작 12점 디지털 포트폴리오 아카이브. Section 1. Through(01–06) 및 Section 2. Throw(07–12) 원화와 작품 해설." />
+  <link rel="canonical" href="https://lietzsche.github.io/something/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lietzsche.github.io/something/portfolio/" />
+  <meta property="og:title" content="THANA : SOLO PROJECT 《OUT》 — Portfolio" />
+  <meta property="og:description" content="Section 1. Through / Section 2. Throw — 12점 출품 사진 및 작품 해설 아카이브" />
+  <meta property="og:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THANA : SOLO PROJECT 《OUT》 — Portfolio" />
+  <meta name="twitter:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #0e0e0e;
+      color: #edeae4;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: rgba(228, 88, 110, 0.28);
+      color: #ffffff;
+    }
+
+    :focus-visible {
+      outline: 2px solid #e4586e;
+      outline-offset: 3px;
+    }
+
+    .top-btn {
+      position: fixed;
+      top: max(0.75rem, env(safe-area-inset-top));
+      z-index: 50;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #c7c1ba;
+      text-decoration: none;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid #33302e;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .back-link {
+      left: max(0.75rem, env(safe-area-inset-left));
+      width: 44px;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .book-link {
+      right: max(0.75rem, env(safe-area-inset-right));
+      padding: 0 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    @media (hover: hover) {
+      .top-btn:hover {
+        color: #ffffff;
+        border-color: #8c857e;
+        background: #1a1918;
+      }
+    }
+
+    main {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 4.75rem clamp(1rem, 4vw, 2.5rem) 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.25rem;
+    }
+
+    .page-header {
+      border-bottom: 1px solid #2a2826;
+      padding-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.25rem 2rem;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.025em;
+      color: #f3f0ea;
+    }
+
+    .title-sub {
+      margin: 0.65rem 0 0;
+      font-size: 0.9375rem;
+      color: #a8a29c;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 0.95rem;
+      background: transparent;
+      border: 1px solid #353230;
+      color: #b5afa8;
+      font-family: inherit;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: #981e34;
+      border-color: #c7344f;
+      color: #ffffff;
+    }
+
+    @media (hover: hover) {
+      .filter-btn:hover:not([aria-pressed="true"]) {
+        color: #ffffff;
+        border-color: #7c7670;
+      }
+    }
+
+    .archive-sec {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .archive-sec[hidden] {
+      display: none;
+    }
+
+    .sec-intro {
+      max-width: 46rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .sec-intro h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: #f3f0ea;
+    }
+
+    .sec-intro p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.68;
+      color: #a8a29c;
+      text-wrap: pretty;
+      word-break: keep-all;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+      gap: 1.75rem 1.5rem;
+    }
+
+    .work-card {
+      background: #141313;
+      border: 1px solid #262423;
+      display: flex;
+    }
+
+    .card-trigger {
+      appearance: none;
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.15rem;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      touch-action: manipulation;
+      transition: background-color 160ms ease;
+    }
+
+    @media (hover: hover) {
+      .card-trigger:hover {
+        background-color: #1a1818;
+      }
+      .card-trigger:hover .photo-well img {
+        transform: scale(1.02);
+      }
+    }
+
+    .photo-well {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0b0a0a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      overflow: hidden;
+    }
+
+    .photo-well img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      outline: 1px solid rgba(255, 255, 255, 0.08);
+      outline-offset: -1px;
+      transition: transform 220ms ease;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .card-no {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #e4586e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f3f0ea;
+      line-height: 1.3;
+    }
+
+    .card-tag {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: #b5afa8;
+      word-break: keep-all;
+    }
+
+    .card-dim {
+      margin: 0.1rem 0 0;
+      font-size: 0.78rem;
+      color: #8f8982;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Detail Reader Modal */
+    .detail-dialog {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      border: none;
+      background: rgba(10, 10, 10, 0.96);
+      color: #edeae4;
+      overscroll-behavior: contain;
+    }
+
+    .detail-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+    }
+
+    .detail-shell {
+      width: 100%;
+      height: 100%;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: max(0.85rem, env(safe-area-inset-top)) 1.25rem max(1.1rem, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .detail-sec-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #e4586e;
+    }
+
+    .detail-close {
+      width: 44px;
+      height: 44px;
+      background: #171615;
+      border: 1px solid #3c3937;
+      color: #edeae4;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .detail-body {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+      overflow-y: auto;
+    }
+
+    .detail-photo {
+      width: 100%;
+      height: 100%;
+      max-height: 72vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-photo img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    .detail-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 0.5rem 0;
+    }
+
+    .detail-no {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e4586e;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-title {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.8vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .detail-tag {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #d6d0c8;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #2e2c2a;
+      word-break: keep-all;
+    }
+
+    .detail-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.74;
+      color: #c9c3bb;
+      text-wrap: pretty;
+      word-break: keep-all;
+    }
+
+    .detail-dim {
+      margin: 0.25rem 0 0;
+      font-size: 0.82rem;
+      color: #969089;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-foot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .detail-nav {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid #4d4946;
+      color: #edeae4;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .detail-count {
+      min-width: 4.5rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #b5afa8;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 820px) {
+      .detail-body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        align-content: start;
+      }
+      .detail-photo { max-height: 46vh; }
+      .detail-photo img { max-height: 44vh; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-well img, .card-trigger, .filter-btn, .top-btn {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="top-btn back-link" href="../" aria-label="메인 포스터 화면으로 돌아가기">←</a>
+  <a class="top-btn book-link" href="../book/" aria-label="3D 큐레이팅북으로 보기">BOOKLET</a>
+
+  <main>
+    <header class="page-header">
+      <div class="title-group">
+        <h1>OUT — THANA</h1>
+        <p class="title-sub">FIRST SOLO PROJECT &nbsp;·&nbsp; 2026. 12. 18 – 12. 24 &nbsp;·&nbsp; CHUNHEE, SEOUL</p>
+      </div>
+      <div class="filter-bar" role="group" aria-label="섹션 필터">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">전체 12점</button>
+        <button type="button" class="filter-btn" data-filter="1" aria-pressed="false">Section 1 · Through</button>
+        <button type="button" class="filter-btn" data-filter="2" aria-pressed="false">Section 2 · Throw</button>
+      </div>
+    </header>
+
+      <section class="archive-sec" data-sec="1" aria-labelledby="sec-head-1">
+        <div class="sec-intro">
+          <h2 id="sec-head-1">Section 1. Through</h2>
+          <p>주체는 실재하는 ‘바깥’도, 통제 불가능한 타자도 직접 마주하지 않는다. 시선의 안전거리를 확보하기 위해 유리창·모니터·철조망 같은 물리적 매개를 통해서만 대상을 관음하고 소비한다.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="0" aria-label="01. Flesh on Sale 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">01</span>
+                  <h3 class="card-title">Flesh on Sale</h3>
+                </div>
+                <p class="card-tag">매개물: 냉장 쇼케이스 유리, 진공 압축 비닐, 마젠타빛 조명</p>
+                <p class="card-dim">1800 × 600 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="1" aria-label="02. Live (Set of 3) 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w02.webp" width="1050" height="1400" alt="02. Live (Set of 3)" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">02</span>
+                  <h3 class="card-title">Live (Set of 3)</h3>
+                </div>
+                <p class="card-tag">매개물: 방범용 감시 카메라 렌즈와 4분할 모니터 액정</p>
+                <p class="card-dim">297 × 420 mm (each)</p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="2" aria-label="03. Neighbor 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w03.webp" width="1050" height="1400" alt="03. Neighbor" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">03</span>
+                  <h3 class="card-title">Neighbor</h3>
+                </div>
+                <p class="card-tag">매개물: 마름모꼴 철조망</p>
+                <p class="card-dim">900 × 1200 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="3" aria-label="04. Promenade 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w04.webp" width="1050" height="1400" alt="04. Promenade" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">04</span>
+                  <h3 class="card-title">Promenade</h3>
+                </div>
+                <p class="card-tag">매개물: 콘크리트 지하 통로와 노출 백열전구 불빛</p>
+                <p class="card-dim">1500 × 2000 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="4" aria-label="05. Daycare 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w05.webp" width="965" height="711" alt="05. Daycare" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">05</span>
+                  <h3 class="card-title">Daycare</h3>
+                </div>
+                <p class="card-tag">매개물: 어린이 도서관의 반투명 유리 난간</p>
+                <p class="card-dim">594 × 841 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="5" aria-label="06. Incubator 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w06.webp" width="857" height="1400" alt="06. Incubator" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">06</span>
+                  <h3 class="card-title">Incubator</h3>
+                </div>
+                <p class="card-tag">매개물: 공공 비상용품 보관함의 투명 강화 유리창</p>
+                <p class="card-dim">297 × 420 mm </p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="archive-sec" data-sec="2" aria-labelledby="sec-head-2">
+        <div class="sec-intro">
+          <h2 id="sec-head-2">Section 2. Throw</h2>
+          <p>내부 세계의 가치 체계에서 탈락한 사물들은 주체의 시선 바깥으로 내던져진다. 주변과 섞이지 못한 채 마모되어 가는 이 유기된 쓰레기들은 오직 효용으로만 재단되는 유한한 실존의 조건을 드러낸다.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="6" aria-label="07. Return to Sender 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w07.webp" width="818" height="696" alt="07. Return to Sender" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">07</span>
+                  <h3 class="card-title">Return to Sender</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 폐건물 현관의 녹슨 우편함과 우편물</p>
+                <p class="card-dim">1600 × 1200 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="7" aria-label="08. Jackson Pollock 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w08.webp" width="1400" height="1050" alt="08. Jackson Pollock" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">08</span>
+                  <h3 class="card-title">Jackson Pollock</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 창고 외벽에 걸린 추상 회화 두 점과 파란 쓰레기통</p>
+                <p class="card-dim">900 × 1200 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="8" aria-label="09. Off Duty 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w09.webp" width="1050" height="1400" alt="09. Off Duty" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">09</span>
+                  <h3 class="card-title">Off Duty</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 공원 내 투명 유리 흡연 부스 안의 파란색 대걸레</p>
+                <p class="card-dim">1200 × 1600 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="9" aria-label="10. Dining Room 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w10.webp" width="1050" height="1400" alt="10. Dining Room" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">10</span>
+                  <h3 class="card-title">Dining Room</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 잔디밭 위 하얀 야외 테이블과 의자들</p>
+                <p class="card-dim">700 × 920 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="10" aria-label="11. VIP Seat 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w11.webp" width="818" height="1088" alt="11. VIP Seat" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">11</span>
+                  <h3 class="card-title">VIP Seat</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 야외 장미 정원에 투기된 사무용 의자</p>
+                <p class="card-dim">420 × 594 mm </p>
+              </div>
+            </button>
+          </article>
+          <article class="work-card">
+            <button type="button" class="card-trigger" data-work="11" aria-label="12. Valet 원화 및 해설 열기">
+              <div class="photo-well">
+                <img src="../assets/price/w12.webp" width="1400" height="1050" alt="12. Valet" loading="lazy" decoding="async" />
+              </div>
+              <div class="card-meta">
+                <div class="card-head">
+                  <span class="card-no">12</span>
+                  <h3 class="card-title">Valet</h3>
+                </div>
+                <p class="card-tag">유기된 사물: 방범 철창 아래 멈춰 선 검은색 구형 벤츠</p>
+                <p class="card-dim">900 × 670 mm </p>
+              </div>
+            </button>
+          </article>
+        </div>
+      </section>
+  </main>
+
+  <dialog class="detail-dialog" id="detail-dialog" aria-label="출품작 상세 해설">
+    <div class="detail-shell">
+      <div class="detail-top">
+        <span class="detail-sec-badge" id="d-sec"></span>
+        <button type="button" class="detail-close" id="d-close" aria-label="상세 창 닫기">×</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-photo">
+          <img id="d-img" src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" loading="lazy" />
+        </div>
+        <div class="detail-copy">
+          <span class="detail-no" id="d-no"></span>
+          <h2 class="detail-title" id="d-title"></h2>
+          <p class="detail-tag" id="d-tag"></p>
+          <p class="detail-desc" id="d-desc"></p>
+          <p class="detail-dim" id="d-dim"></p>
+        </div>
+      </div>
+      <div class="detail-foot">
+        <button type="button" class="detail-nav" id="d-prev" aria-label="이전 작품">‹</button>
+        <span class="detail-count" id="d-count" role="status" aria-live="polite">1 / 12</span>
+        <button type="button" class="detail-nav" id="d-next" aria-label="다음 작품">›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var WORKS = [{"no": "01", "title": "Flesh on Sale", "section": "Section 1. Through", "tag": "매개물: 냉장 쇼케이스 유리, 진공 압축 비닐, 마젠타빛 조명", "desc": "도축된 살덩어리가 진공 비닐에 밀봉된 채, 식욕을 부추기는 인공 조명 아래 매끈한 판매용 상품(Flesh on Sale)으로 진열되어 있다. 현대인은 죽음의 실재와 날것의 육체에 직면하는 대신, 자본주의가 설계한 위생적인 매개물들을 거쳐 이를 안전한 소비재로 박제한다.", "dim": "1800 × 600 mm", "src": "../assets/price/w01.webp"}, {"no": "02", "title": "Live (Set of 3)", "section": "Section 1. Through", "tag": "매개물: 방범용 감시 카메라 렌즈와 4분할 모니터 액정", "desc": "실시간 생중계(Live)되는 방범 모니터 화면이지만, 정작 네 개의 분할 화면 어디에도 살아 있는(Live) 생명체는 없고, 텅 빈 건물 통로와 구석의 쓰레기봉투 더미만 비친다. 바깥을 통제하려는 기계적 감시 시선(Through)과 버려진 사물들(Throw)이 한 화면 안에서 교차한다.", "dim": "297 × 420 mm (each)", "src": "../assets/price/w02.webp"}, {"no": "03", "title": "Neighbor", "section": "Section 1. Through", "tag": "매개물: 마름모꼴 철조망", "desc": "어두운 건물 위에서 초점이 흐려진 철조망 격자 너머로 유흥가의 네온사인과 밤거리의 인파를 내려다보는 시선. 물리적으로는 바로 곁에 맞닿은 이웃(Neighbor)이지만 안전거리를 위해 세운 철망이 주체 스스로를 단절된 감각 안에 가두며, 이는 홍대 유흥가 한복판에서 정상성 규범 바깥으로 분리된 ‘춘희’와도 공명한다.", "dim": "900 × 1200 mm", "src": "../assets/price/w03.webp"}, {"no": "04", "title": "Promenade", "section": "Section 1. Through", "tag": "매개물: 콘크리트 지하 통로와 노출 백열전구 불빛", "desc": "한가로운 산책로(Promenade)라는 제목과 달리, 콘크리트 지하보도의 가파른 원근법이 터널 끝의 행인에게 시선을 집중시킨다. 행인 바로 옆 벤치에는 또 다른 누군가의 실루엣이 희미하게 보인다. 같은 도시를 지나면서도 주체의 내면 질서 안으로 결코 포섭되지 않는 익명의 타자들과 그 절대적 타자성이 드러난다.", "dim": "1500 × 2000 mm", "src": "../assets/price/w04.webp"}, {"no": "05", "title": "Daycare", "section": "Section 1. Through", "tag": "매개물: 어린이 도서관의 반투명 유리 난간", "desc": "대낮의 어린이 도서관에 일렬로 앉아 책을 읽고 있으나, 실은 지루함과 외로움 속에서 하염없이 부모를 기다리는 어린이들. 위탁 돌봄(Daycare)이라는 제도적 보호 아래 맡겨진 아이들의 고립된 모습은 반투명 유리의 촘촘한 흰색 점무늬를 거치며, 개별적인 표정이 지워진 저화질 픽셀로 뭉개진다.", "dim": "594 × 841 mm", "src": "../assets/price/w05.webp"}, {"no": "06", "title": "Incubator", "section": "Section 1. Through", "tag": "매개물: 공공 비상용품 보관함의 투명 강화 유리창", "desc": "보관함 속 파란 선반 위의 방화 대피 마스크들이 상품처럼 진열된 수준을 넘어, 신생아실 인큐베이터(Incubator)에 일렬로 누운 신생아들처럼 기괴한 대열을 이루고 있다. 통제 불가능한 외부의 재난마저 투명한 유리 상자 안에 규격화해 가둬 두고, 시스템 안에서 안전하다는 내부 세계의 착각을 유지하려는 방어 기제다.", "dim": "297 × 420 mm", "src": "../assets/price/w06.webp"}, {"no": "07", "title": "Return to Sender", "section": "Section 2. Throw", "tag": "유기된 사물: 폐건물 현관의 녹슨 우편함과 우편물", "desc": "타인과의 소통과 연결을 상징하는 우편함이 아무도 찾지 않는 폐건물 시멘트 벽면 구석에 방치되어 있고, 그 투입구에는 주인 없는 우편물들이 구겨진 채 쑤셔 박혀 있다. 반송(Return to Sender)조차 불가능해진 이곳은 단순한 물질의 버려짐을 넘어 정서적 교류와 인간적 관계 그 자체가 영구히 단절되었음을 선언하는 자리이다.", "dim": "1600 × 1200 mm", "src": "../assets/price/w07.webp"}, {"no": "08", "title": "Jackson Pollock", "section": "Section 2. Throw", "tag": "유기된 사물: 창고 외벽에 걸린 추상 회화 두 점과 파란 쓰레기통", "desc": "추상표현주의 거장의 이름(Jackson Pollock)을 제목으로 빌려왔으나, 정작 사진 속 추상화 두 점은 비닐 천막이 찢어진 남루한 판잣집 창고 입구에 파란 쓰레기통과 함께 내몰려 있다. 미술관이라는 제도적 보호막이 걷히는 순간 예술품조차도 판자벽을 가리는 잡동사니로 격하되며, 이는 화이트 큐브 바깥의 지하 클럽 ‘춘희’에 액자 없이 내걸린 이 전시의 사진들과도 맞닿아 있다.", "dim": "900 × 1200 mm", "src": "../assets/price/w08.webp"}, {"no": "09", "title": "Off Duty", "section": "Section 2. Throw", "tag": "유기된 사물: 공원 내 투명 유리 흡연 부스 안의 파란색 대걸레", "desc": "바닥의 오물을 닦고 청소 도구함에 숨겨져야 할 대걸레가 일과에서 이탈한 뒤(Off Duty), 사방이 훤히 비치는 흡연 부스 모서리에 홀로 세워져 있다. 시야에서 은폐되어야 했던 도구가 본래의 노동 맥락에서 벗어나 쇼케이스 같은 유리 상자 안에 노출되면서, 정돈된 공원 풍경 한복판에 기묘한 이질감을 남긴다.", "dim": "1200 × 1600 mm", "src": "../assets/price/w09.webp"}, {"no": "10", "title": "Dining Room", "section": "Section 2. Throw", "tag": "유기된 사물: 잔디밭 위 하얀 야외 테이블과 의자들", "desc": "식사와 환대의 공간(Dining Room)이어야 할 야외 가구들이 영업이 끝난 밤, 인적 없는 잔디밭 한복판에 똑바로 펼쳐진 채 방치되어 있다. 어둠 속 강한 조명을 받아 긴 그림자와 함께 하얗게 빛나는 뼈대는 안락한 일상 가구의 얼굴을 지우고, 벽도 사람도 사라진 빈터 위에 공허한 식탁의 틀만 남긴다.", "dim": "700 × 920 mm", "src": "../assets/price/w10.webp"}, {"no": "11", "title": "VIP Seat", "section": "Section 2. Throw", "tag": "유기된 사물: 야외 장미 정원에 투기된 사무용 의자", "desc": "밀폐된 사무실 책상 앞에서 굴러가던 회전의자가 건물 밖으로 퇴출당해, 화려하게 만개한 붉은 장미 꽃밭 한가운데를 차지하고 있다. 통속적인 아름다움의 상징인 장미 덤불 사이에 실내 노동의 폐기물이 침입해 역설적인 특별석(VIP Seat)으로 자리 잡으면서, 낭만적 풍경과 조잡한 인공물이 정면으로 충돌한다.", "dim": "420 × 594 mm", "src": "../assets/price/w11.webp"}, {"no": "12", "title": "Valet", "section": "Section 2. Throw", "tag": "유기된 사물: 방범 철창 아래 멈춰 선 검은색 구형 벤츠", "desc": "한때 부와 사회적 지위를 과시하던 검은색 고급 세단이 막다른 골목의 가시 철창 아래, 허연 빗물 얼룩과 먼지를 뒤집어쓴 채 장기 방치되어 있다. 고급 대리 주차 서비스를 뜻하는 제목(Valet)의 반어처럼, 내부 세계가 맹신하던 세속적 성공의 외피조차 동력을 상실하는 순간 골목을 무단 점유한 거대한 고철 폐기물로 전락한다.", "dim": "900 × 670 mm", "src": "../assets/price/w12.webp"}];
+      var filterBtns = document.querySelectorAll(".filter-btn[data-filter]");
+      var sections = document.querySelectorAll(".archive-sec[data-sec]");
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var f = btn.getAttribute("data-filter");
+          filterBtns.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          sections.forEach(function (sec) {
+            sec.hidden = (f !== "all" && sec.getAttribute("data-sec") !== f);
+          });
+        });
+      });
+
+      var dialog = document.getElementById("detail-dialog");
+      var dSec = document.getElementById("d-sec");
+      var dImg = document.getElementById("d-img");
+      var dNo = document.getElementById("d-no");
+      var dTitle = document.getElementById("d-title");
+      var dTag = document.getElementById("d-tag");
+      var dDesc = document.getElementById("d-desc");
+      var dDim = document.getElementById("d-dim");
+      var dCount = document.getElementById("d-count");
+      var dClose = document.getElementById("d-close");
+      var dPrev = document.getElementById("d-prev");
+      var dNext = document.getElementById("d-next");
+      var currentIdx = 0;
+      var lastTrigger = null;
+
+      function renderDetail(idx) {
+        currentIdx = (idx + WORKS.length) % WORKS.length;
+        var w = WORKS[currentIdx];
+        if (dSec) dSec.textContent = w.section;
+        if (dImg) { dImg.src = w.src; dImg.alt = w.no + ". " + w.title; }
+        if (dNo) dNo.textContent = "WORK " + w.no;
+        if (dTitle) dTitle.textContent = w.title;
+        if (dTag) dTag.textContent = w.tag;
+        if (dDesc) dDesc.textContent = w.desc;
+        if (dDim) dDim.textContent = "Archival pigment print · " + w.dim;
+        if (dCount) dCount.textContent = (currentIdx + 1) + " / " + WORKS.length;
+      }
+
+      if (dialog && typeof dialog.showModal === "function") {
+        document.querySelectorAll(".card-trigger[data-work]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            lastTrigger = btn;
+            renderDetail(parseInt(btn.getAttribute("data-work"), 10));
+            dialog.showModal();
+            if (dClose) dClose.focus();
+          });
+        });
+        dialog.addEventListener("close", function () {
+          if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+        });
+        if (dClose) dClose.addEventListener("click", function () { dialog.close(); });
+        if (dPrev) dPrev.addEventListener("click", function () { renderDetail(currentIdx - 1); });
+        if (dNext) dNext.addEventListener("click", function () { renderDetail(currentIdx + 1); });
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) dialog.close();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (dialog && dialog.open) {
+          if (e.key === "ArrowLeft") { e.preventDefault(); renderDetail(currentIdx - 1); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); renderDetail(currentIdx + 1); }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

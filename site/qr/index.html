@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OUT — QR | THANA</title>
+  <meta name="description" content="THANA 개인 사진전 《OUT》 메인 접속 QR 코드 공유 및 고해상도 PNG·인쇄용 PNG·벡터 SVG 다운로드." />
+  <link rel="canonical" href="https://lietzsche.github.io/something/qr/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lietzsche.github.io/something/qr/" />
+  <meta property="og:title" content="THANA : SOLO PROJECT 《OUT》 — QR" />
+  <meta property="og:description" content="THANA : SOLO PROJECT 《OUT》 — 디지털 전시 접속 QR" />
+  <meta property="og:image" content="https://lietzsche.github.io/something/assets/qr/qr-og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THANA : SOLO PROJECT 《OUT》 — QR" />
+  <meta name="twitter:image" content="https://lietzsche.github.io/something/assets/qr/qr-og.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --crimson-qr: #d83b55;
+      --crimson-ui: #e4586e;
+      --crimson-hover: #ff758a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0e0e0e;
+      color: var(--crimson-ui);
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .back-link {
+      position: fixed;
+      top: max(0.75rem, env(safe-area-inset-top));
+      left: max(0.75rem, env(safe-area-inset-left));
+      z-index: 50;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson-ui);
+      text-decoration: none;
+      font-size: 1.25rem;
+      line-height: 1;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid rgba(228, 88, 110, 0.45);
+      touch-action: manipulation;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    @media (hover: hover) {
+      .back-link:hover {
+        border-color: var(--crimson-hover);
+        color: var(--crimson-hover);
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--crimson-hover);
+      outline-offset: 4px;
+    }
+
+    main {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding: 3.5rem 1.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+    }
+
+    .qr-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
+      color: var(--crimson-qr);
+    }
+
+    .qr-icon {
+      display: block;
+      width: clamp(190px, 46vmin, 268px);
+      aspect-ratio: 1 / 1;
+    }
+
+    .caption {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .caption-title {
+      margin: 0;
+      font-size: clamp(0.88rem, 2.2vmin, 1.02rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      color: var(--crimson-ui);
+    }
+
+    .caption-domain {
+      font-size: clamp(0.75rem, 1.85vmin, 0.84rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0.06em;
+      color: var(--crimson-ui);
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .caption-domain:hover {
+        color: var(--crimson-hover);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.25rem;
+    }
+
+    .dl-btn {
+      min-height: 44px;
+      padding: 0 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid rgba(228, 88, 110, 0.5);
+      color: var(--crimson-ui);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    @media (hover: hover) {
+      .dl-btn:hover {
+        border-color: var(--crimson-hover);
+        color: var(--crimson-hover);
+        background-color: rgba(228, 88, 110, 0.12);
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="../" aria-label="메인 포스터 화면으로 이동">←</a>
+
+  <main>
+    <div class="qr-unit">
+      <svg class="qr-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="https://lietzsche.github.io/something/ 접속 QR 코드"><path fill="currentColor" d="M0,0h7v1h-7zM9,0h1v1h-1zM16,0h1v1h-1zM19,0h2v1h-2zM22,0h7v1h-7zM0,1h1v1h-1zM6,1h1v1h-1zM10,1h1v1h-1zM13,1h3v1h-3zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h3v1h-3zM6,2h1v1h-1zM8,2h2v1h-2zM12,2h1v1h-1zM14,2h1v1h-1zM16,2h1v1h-1zM22,2h1v1h-1zM24,2h3v1h-3zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h3v1h-3zM6,3h1v1h-1zM8,3h1v1h-1zM10,3h1v1h-1zM12,3h2v1h-2zM17,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h3v1h-3zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h3v1h-3zM6,4h1v1h-1zM8,4h3v1h-3zM13,4h1v1h-1zM16,4h1v1h-1zM18,4h3v1h-3zM22,4h1v1h-1zM24,4h3v1h-3zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h9v1h-9zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h7v1h-7zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h7v1h-7zM8,7h2v1h-2zM11,7h1v1h-1zM14,7h2v1h-2zM18,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM2,8h5v1h-5zM9,8h4v1h-4zM17,8h2v1h-2zM20,8h1v1h-1zM22,8h5v1h-5zM0,9h2v1h-2zM3,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM16,9h5v1h-5zM22,9h3v1h-3zM28,9h1v1h-1zM1,10h1v1h-1zM3,10h1v1h-1zM6,10h3v1h-3zM11,10h1v1h-1zM15,10h1v1h-1zM17,10h1v1h-1zM20,10h3v1h-3zM24,10h1v1h-1zM0,11h3v1h-3zM4,11h1v1h-1zM11,11h2v1h-2zM15,11h1v1h-1zM18,11h1v1h-1zM21,11h5v1h-5zM27,11h1v1h-1zM0,12h1v1h-1zM4,12h1v1h-1zM6,12h1v1h-1zM9,12h2v1h-2zM17,12h1v1h-1zM19,12h1v1h-1zM23,12h1v1h-1zM25,12h2v1h-2zM1,13h1v1h-1zM5,13h1v1h-1zM8,13h1v1h-1zM12,13h2v1h-2zM16,13h5v1h-5zM22,13h3v1h-3zM28,13h1v1h-1zM0,14h1v1h-1zM5,14h2v1h-2zM10,14h1v1h-1zM13,14h3v1h-3zM18,14h1v1h-1zM20,14h2v1h-2zM23,14h4v1h-4zM0,15h1v1h-1zM2,15h2v1h-2zM5,15h1v1h-1zM10,15h2v1h-2zM13,15h1v1h-1zM15,15h2v1h-2zM19,15h2v1h-2zM22,15h3v1h-3zM27,15h1v1h-1zM0,16h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM14,16h4v1h-4zM25,16h2v1h-2zM0,17h1v1h-1zM2,17h2v1h-2zM5,17h1v1h-1zM8,17h3v1h-3zM12,17h1v1h-1zM16,17h9v1h-9zM26,17h1v1h-1zM28,17h1v1h-1zM0,18h1v1h-1zM2,18h1v1h-1zM4,18h3v1h-3zM8,18h1v1h-1zM11,18h1v1h-1zM15,18h3v1h-3zM21,18h1v1h-1zM23,18h2v1h-2zM26,18h1v1h-1zM0,19h1v1h-1zM2,19h1v1h-1zM4,19h2v1h-2zM10,19h3v1h-3zM14,19h3v1h-3zM19,19h2v1h-2zM22,19h1v1h-1zM27,19h1v1h-1zM0,20h1v1h-1zM2,20h1v1h-1zM4,20h1v1h-1zM6,20h6v1h-6zM15,20h1v1h-1zM17,20h8v1h-8zM26,20h3v1h-3zM8,21h2v1h-2zM13,21h2v1h-2zM16,21h3v1h-3zM20,21h1v1h-1zM24,21h5v1h-5zM0,22h7v1h-7zM9,22h1v1h-1zM11,22h1v1h-1zM13,22h5v1h-5zM19,22h2v1h-2zM22,22h1v1h-1zM24,22h3v1h-3zM0,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM12,23h2v1h-2zM15,23h2v1h-2zM20,23h1v1h-1zM24,23h1v1h-1zM27,23h2v1h-2zM0,24h1v1h-1zM2,24h3v1h-3zM6,24h1v1h-1zM8,24h5v1h-5zM14,24h1v1h-1zM17,24h1v1h-1zM20,24h5v1h-5zM26,24h1v1h-1zM0,25h1v1h-1zM2,25h3v1h-3zM6,25h1v1h-1zM8,25h1v1h-1zM12,25h2v1h-2zM16,25h1v1h-1zM19,25h1v1h-1zM25,25h4v1h-4zM0,26h1v1h-1zM2,26h3v1h-3zM6,26h1v1h-1zM8,26h1v1h-1zM11,26h1v1h-1zM13,26h7v1h-7zM21,26h7v1h-7zM0,27h1v1h-1zM6,27h1v1h-1zM10,27h2v1h-2zM16,27h1v1h-1zM20,27h3v1h-3zM24,27h2v1h-2zM27,27h1v1h-1zM0,28h7v1h-7zM8,28h1v1h-1zM12,28h2v1h-2zM17,28h1v1h-1zM19,28h1v1h-1zM21,28h1v1h-1zM23,28h1v1h-1zM26,28h1v1h-1z"/></svg>
+
+      <div class="caption">
+        <h1 class="caption-title">THANA : SOLO PROJECT 《OUT》</h1>
+        <a class="caption-domain" href="../">LIETZSCHE.GITHUB.IO/SOMETHING</a>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <a class="dl-btn" href="../assets/qr/out-qr.png" download="out-qr-dark.png">PNG (DARK)</a>
+      <a class="dl-btn" href="../assets/qr/out-qr-print.png" download="out-qr-print.png">PNG (PRINT)</a>
+      <a class="dl-btn" href="../assets/qr/out-qr.svg" download="out-qr.svg">SVG</a>
+      <button type="button" class="dl-btn" id="copy-btn">COPY LINK</button>
+    </div>
+    <p class="sr-only" id="copy-status" role="status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    (function () {
+      var copyBtn = document.getElementById("copy-btn");
+      var statusEl = document.getElementById("copy-status");
+      if (!copyBtn) return;
+      var resetTimer = null;
+
+      function announceCopied() {
+        copyBtn.textContent = "COPIED";
+        if (statusEl) statusEl.textContent = "전시 메인 주소가 클립보드에 복사되었습니다.";
+        if (resetTimer) window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(function () {
+          copyBtn.textContent = "COPY LINK";
+          if (statusEl) statusEl.textContent = "";
+        }, 1800);
+      }
+
+      copyBtn.addEventListener("click", function () {
+        var shareUrl = new URL("../", window.location.href).href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(announceCopied).catch(function () {
+            window.prompt("전시 링크를 복사하세요:", shareUrl);
+          });
+        } else {
+          window.prompt("전시 링크를 복사하세요:", shareUrl);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

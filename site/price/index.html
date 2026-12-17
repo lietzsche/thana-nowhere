@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0e0e0e" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>OUT — Price List | THANA</title>
+  <meta name="description" content="THANA 개인 사진전 《OUT》 12점 출품작 가격표(Price List). 아카이벌 피그먼트 프린트 규격·에디션 안내 및 A4 PDF 다운로드." />
+  <link rel="canonical" href="https://lietzsche.github.io/something/price/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lietzsche.github.io/something/price/" />
+  <meta property="og:title" content="THANA : SOLO PROJECT 《OUT》 — Price List" />
+  <meta property="og:description" content="출품작 12점 규격·가격 리스트 및 A4 PDF 원본" />
+  <meta property="og:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="THANA : SOLO PROJECT 《OUT》 — Price List" />
+  <meta name="twitter:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0e0e0e;
+      color: #edeae4;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .room {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .top-btn {
+      position: fixed;
+      top: max(0.75rem, env(safe-area-inset-top));
+      z-index: 50;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #c7c1ba;
+      text-decoration: none;
+      background: rgba(14, 14, 14, 0.88);
+      border: 1px solid #33302e;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+    }
+
+    .back-link {
+      left: max(0.75rem, env(safe-area-inset-left));
+      width: 44px;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .pdf-link {
+      right: max(0.75rem, env(safe-area-inset-right));
+      padding: 0 0.95rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    @media (hover: hover) {
+      .top-btn:hover {
+        color: #ffffff;
+        border-color: #8c857e;
+        background: #1a1918;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid #e4586e;
+      outline-offset: 3px;
+    }
+
+    .slider-viewport {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+      touch-action: pan-y pinch-zoom;
+    }
+
+    .slider-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 340ms cubic-bezier(0.25, 0.9, 0.3, 1);
+      will-change: transform;
+    }
+
+    .slider-track.is-dragging { transition: none; }
+
+    .slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3.85rem 1.25rem 0.4rem;
+    }
+
+    .sheet {
+      width: min(100%, 49rem);
+      height: 100%;
+      max-height: 54rem;
+      background-color: #eae7e1;
+      color: #121110;
+      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
+      padding: clamp(1.1rem, 2.6vh, 2.15rem) clamp(1.1rem, 3.5vw, 2.7rem);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .sheet :focus-visible {
+      outline: 2px solid #121110;
+      outline-offset: 2px;
+    }
+
+    .sheet-header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: clamp(0.5rem, 1.2vh, 0.85rem);
+      border-bottom: 1.5px solid #141312;
+      margin-bottom: clamp(0.3rem, 0.75vh, 0.55rem);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    .doc-role {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #4a4642;
+    }
+
+    .exhibition-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vh, 1.95rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #121110;
+    }
+
+    .artist-name {
+      font-size: clamp(0.95rem, 1.9vh, 1.15rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: #121110;
+    }
+
+    .table-head {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 2.3rem 9.25rem minmax(0, 1fr) 9.5rem 7.25rem;
+      align-items: center;
+      column-gap: 1rem;
+      padding: 0.35rem 0 0.5rem;
+      border-bottom: 1px solid #2b2927;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: #4a4642;
+    }
+
+    .th-img { text-align: center; }
+    .th-price { text-align: right; }
+
+    .work-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+    }
+
+    .work-row {
+      display: grid;
+      grid-template-columns: 2.3rem 9.25rem minmax(0, 1fr) 9.5rem 7.25rem;
+      align-items: center;
+      column-gap: 1rem;
+      padding: clamp(0.3rem, 0.8vh, 0.65rem) 0;
+      border-bottom: 1px solid #ccc7bf;
+      min-height: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .work-row:last-child { border-bottom: none; }
+
+    .col-no {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #54504b;
+    }
+
+    .thumb-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .thumb-btn img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      outline: 1px solid rgba(0, 0, 0, 0.08);
+      outline-offset: -1px;
+      transition: transform 180ms ease;
+    }
+
+    @media (hover: hover) {
+      .thumb-btn:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    .col-title {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .work-title {
+      font-size: clamp(0.92rem, 1.75vh, 1.04rem);
+      font-weight: 700;
+      color: #121110;
+      line-height: 1.25;
+    }
+
+    .work-note {
+      margin-left: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 400;
+      font-style: italic;
+      color: #54504b;
+    }
+
+    .mobile-dim {
+      display: none;
+      font-size: 0.8125rem;
+      color: #54504b;
+    }
+
+    .col-dim {
+      font-size: 0.88rem;
+      color: #2c2a28;
+    }
+
+    .dim-note {
+      font-size: 0.78rem;
+      font-style: italic;
+      color: #54504b;
+    }
+
+    .col-price {
+      font-size: clamp(0.9rem, 1.75vh, 1.02rem);
+      font-weight: 700;
+      text-align: right;
+      color: #121110;
+    }
+
+    .sheet-footer {
+      flex-shrink: 0;
+      border-top: 1.5px solid #141312;
+      padding-top: clamp(0.5rem, 1.2vh, 0.85rem);
+      font-size: clamp(0.72rem, 1.3vh, 0.8rem);
+      line-height: 1.45;
+    }
+
+    .edition-en { margin: 0; color: #1d1b1a; }
+    .edition-ko { margin: 0.15rem 0 0; color: #54504b; font-size: 0.94em; }
+
+    .footer-bottom {
+      margin-top: clamp(0.4rem, 0.95vh, 0.65rem);
+      padding-top: clamp(0.35rem, 0.85vh, 0.55rem);
+      border-top: 1px solid #ccc7bf;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .inquiry { margin: 0; color: #1d1b1a; }
+    .inquiry a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      text-decoration-color: #847e77;
+    }
+
+    .sheet-page-num {
+      font-variant-numeric: tabular-nums;
+      color: #54504b;
+    }
+
+    .controls {
+      flex-shrink: 0;
+      min-height: 3.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid #4d4946;
+      color: #edeae4;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) {
+      .nav-btn:hover:not(:disabled) {
+        border-color: #ffffff;
+        background-color: #1d1b1b;
+      }
+    }
+
+    .nav-btn:disabled { opacity: 0.28; cursor: default; }
+
+    .page-indicator {
+      min-width: 4.25rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b5afa8;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+
+    /* Zoom Lightbox Dialog */
+    .zoom-dialog {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      border: none;
+      background: rgba(10, 10, 10, 0.95);
+      color: #edeae4;
+      overscroll-behavior: contain;
+    }
+
+    .zoom-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.82);
+    }
+
+    .zoom-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .zoom-close {
+      align-self: flex-end;
+      width: 44px;
+      height: 44px;
+      background: rgba(22, 21, 21, 0.9);
+      border: 1px solid #3c3937;
+      color: #edeae4;
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 0;
+    }
+
+    .zoom-stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+    }
+
+    .zoom-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      max-width: 42rem;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .zoom-nav {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid #4d4946;
+      color: #edeae4;
+      font-size: 1.35rem;
+      cursor: pointer;
+    }
+
+    .zoom-caption {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .zoom-caption-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .zoom-caption-meta {
+      margin-top: 0.2rem;
+      font-size: 0.82rem;
+      color: #bdb7b0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .zoom-caption-medium {
+      margin-top: 0.18rem;
+      font-size: 0.78rem;
+      color: #969089;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 720px) {
+      .slide { padding: 3.6rem 0.65rem 0.25rem; }
+      .table-head {
+        grid-template-columns: 1.8rem 4.8rem minmax(0, 1fr) 5.5rem;
+        column-gap: 0.6rem;
+      }
+      .th-dim, .col-dim { display: none; }
+      .work-row {
+        grid-template-columns: 1.8rem 4.8rem minmax(0, 1fr) 5.5rem;
+        column-gap: 0.6rem;
+      }
+      .mobile-dim { display: block; }
+      .edition-en { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slider-track, .thumb-btn img, .top-btn {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="room">
+    <a class="top-btn back-link" href="../" aria-label="메인 포스터 화면으로 돌아가기">←</a>
+    <a class="top-btn pdf-link" href="../assets/docs/price-list.pdf" target="_blank" rel="noopener" aria-label="작품 가격표 PDF 원본 열기">PDF</a>
+
+    <div class="slider-viewport" id="slider-viewport">
+      <div class="slider-track" id="slider-track">
+        <section class="slide" aria-label="작품 가격표 1 / 3 페이지 (01–04)">
+          <article class="sheet">
+            <header class="sheet-header">
+              <div class="header-brand">
+                <h1 class="exhibition-title">OUT</h1>
+                <span class="artist-name">THANA</span>
+              </div>
+              <span class="doc-role">PRICE LIST</span>
+            </header>
+
+            <div class="table-head" aria-hidden="true">
+              <span>NO.</span>
+              <span class="th-img">IMAGE</span>
+              <span>TITLE</span>
+              <span class="th-dim">DIMENSIONS (MM)</span>
+              <span class="th-price">PRICE (KRW)</span>
+            </div>
+
+            <ol class="work-list">
+              <li class="work-row">
+                <span class="col-no">01</span>
+                <button type="button" class="thumb-btn" data-index="0" aria-label="01. Flesh on Sale 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" decoding="sync" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Flesh on Sale</span>
+                  <span class="mobile-dim">1800 × 600 mm</span>
+                </div>
+                <span class="col-dim">1800 × 600</span>
+                <span class="col-price">1,000,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">02</span>
+                <button type="button" class="thumb-btn" data-index="1" aria-label="02. Live (Set of 3) 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w02.webp" width="1050" height="1400" alt="02. Live (Set of 3)" decoding="sync" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Live<span class="work-note">(Set of 3)</span></span>
+                  <span class="mobile-dim">297 × 420 mm <span class="dim-note">(each)</span></span>
+                </div>
+                <span class="col-dim">297 × 420 <span class="dim-note">(each)</span></span>
+                <span class="col-price">800,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">03</span>
+                <button type="button" class="thumb-btn" data-index="2" aria-label="03. Neighbor 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w03.webp" width="1050" height="1400" alt="03. Neighbor" decoding="sync" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Neighbor</span>
+                  <span class="mobile-dim">900 × 1200 mm</span>
+                </div>
+                <span class="col-dim">900 × 1200</span>
+                <span class="col-price">1,000,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">04</span>
+                <button type="button" class="thumb-btn" data-index="3" aria-label="04. Promenade 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w04.webp" width="1050" height="1400" alt="04. Promenade" decoding="sync" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Promenade</span>
+                  <span class="mobile-dim">1500 × 2000 mm</span>
+                </div>
+                <span class="col-dim">1500 × 2000</span>
+                <span class="col-price">1,600,000</span>
+              </li>
+            </ol>
+
+            <footer class="sheet-footer">
+              <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
+              <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
+              <div class="footer-bottom">
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <span class="sheet-page-num">1 / 3</span>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <section class="slide" aria-label="작품 가격표 2 / 3 페이지 (05–08)">
+          <article class="sheet">
+            <header class="sheet-header">
+              <div class="header-brand">
+                <p class="exhibition-title">OUT</p>
+                <span class="artist-name">THANA</span>
+              </div>
+              <span class="doc-role">PRICE LIST</span>
+            </header>
+
+            <div class="table-head" aria-hidden="true">
+              <span>NO.</span>
+              <span class="th-img">IMAGE</span>
+              <span>TITLE</span>
+              <span class="th-dim">DIMENSIONS (MM)</span>
+              <span class="th-price">PRICE (KRW)</span>
+            </div>
+
+            <ol class="work-list" start="5">
+              <li class="work-row">
+                <span class="col-no">05</span>
+                <button type="button" class="thumb-btn" data-index="4" aria-label="05. Daycare 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w05.webp" width="965" height="711" alt="05. Daycare" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Daycare</span>
+                  <span class="mobile-dim">594 × 841 mm</span>
+                </div>
+                <span class="col-dim">594 × 841</span>
+                <span class="col-price">600,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">06</span>
+                <button type="button" class="thumb-btn" data-index="5" aria-label="06. Incubator 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w06.webp" width="857" height="1400" alt="06. Incubator" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Incubator</span>
+                  <span class="mobile-dim">297 × 420 mm</span>
+                </div>
+                <span class="col-dim">297 × 420</span>
+                <span class="col-price">300,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">07</span>
+                <button type="button" class="thumb-btn" data-index="6" aria-label="07. Return to Sender 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w07.webp" width="818" height="696" alt="07. Return to Sender" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Return to Sender</span>
+                  <span class="mobile-dim">1600 × 1200 mm</span>
+                </div>
+                <span class="col-dim">1600 × 1200</span>
+                <span class="col-price">1,300,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">08</span>
+                <button type="button" class="thumb-btn" data-index="7" aria-label="08. Jackson Pollock 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w08.webp" width="1400" height="1050" alt="08. Jackson Pollock" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Jackson Pollock</span>
+                  <span class="mobile-dim">900 × 1200 mm</span>
+                </div>
+                <span class="col-dim">900 × 1200</span>
+                <span class="col-price">1,000,000</span>
+              </li>
+            </ol>
+
+            <footer class="sheet-footer">
+              <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
+              <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
+              <div class="footer-bottom">
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <span class="sheet-page-num">2 / 3</span>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <section class="slide" aria-label="작품 가격표 3 / 3 페이지 (09–12)">
+          <article class="sheet">
+            <header class="sheet-header">
+              <div class="header-brand">
+                <p class="exhibition-title">OUT</p>
+                <span class="artist-name">THANA</span>
+              </div>
+              <span class="doc-role">PRICE LIST</span>
+            </header>
+
+            <div class="table-head" aria-hidden="true">
+              <span>NO.</span>
+              <span class="th-img">IMAGE</span>
+              <span>TITLE</span>
+              <span class="th-dim">DIMENSIONS (MM)</span>
+              <span class="th-price">PRICE (KRW)</span>
+            </div>
+
+            <ol class="work-list" start="9">
+              <li class="work-row">
+                <span class="col-no">09</span>
+                <button type="button" class="thumb-btn" data-index="8" aria-label="09. Off Duty 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w09.webp" width="1050" height="1400" alt="09. Off Duty" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Off Duty</span>
+                  <span class="mobile-dim">1200 × 1600 mm</span>
+                </div>
+                <span class="col-dim">1200 × 1600</span>
+                <span class="col-price">1,300,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">10</span>
+                <button type="button" class="thumb-btn" data-index="9" aria-label="10. Dining Room 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w10.webp" width="1050" height="1400" alt="10. Dining Room" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Dining Room</span>
+                  <span class="mobile-dim">700 × 920 mm</span>
+                </div>
+                <span class="col-dim">700 × 920</span>
+                <span class="col-price">700,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">11</span>
+                <button type="button" class="thumb-btn" data-index="10" aria-label="11. VIP Seat 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w11.webp" width="818" height="1088" alt="11. VIP Seat" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">VIP Seat</span>
+                  <span class="mobile-dim">420 × 594 mm</span>
+                </div>
+                <span class="col-dim">420 × 594</span>
+                <span class="col-price">450,000</span>
+              </li>
+              <li class="work-row">
+                <span class="col-no">12</span>
+                <button type="button" class="thumb-btn" data-index="11" aria-label="12. Valet 작품 이미지 및 해설 크게 보기">
+                  <img src="../assets/price/w12.webp" width="1400" height="1050" alt="12. Valet" decoding="async" />
+                </button>
+                <div class="col-title">
+                  <span class="work-title">Valet</span>
+                  <span class="mobile-dim">900 × 670 mm</span>
+                </div>
+                <span class="col-dim">900 × 670</span>
+                <span class="col-price">700,000</span>
+              </li>
+            </ol>
+
+            <footer class="sheet-footer">
+              <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
+              <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
+              <div class="footer-bottom">
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <span class="sheet-page-num">3 / 3</span>
+              </div>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <div class="controls" role="group" aria-label="가격표 페이지 이동">
+      <button type="button" class="nav-btn" id="prev-btn" aria-label="이전 페이지" disabled>‹</button>
+      <span class="page-indicator" id="page-indicator" role="status" aria-live="polite">1 / 3</span>
+      <button type="button" class="nav-btn" id="next-btn" aria-label="다음 페이지">›</button>
+    </div>
+  </main>
+
+  <dialog class="zoom-dialog" id="zoom-dialog" aria-label="작품 확대 보기">
+    <div class="zoom-wrap">
+      <button type="button" class="zoom-close" id="zoom-close" aria-label="확대 창 닫기">×</button>
+      <div class="zoom-stage" id="zoom-stage">
+        <img id="zoom-img" src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" loading="lazy" />
+      </div>
+      <div class="zoom-bar">
+        <button type="button" class="zoom-nav" id="zoom-prev" aria-label="이전 작품">‹</button>
+        <div class="zoom-caption">
+          <div class="zoom-caption-title" id="zoom-title"></div>
+          <div class="zoom-caption-meta" id="zoom-meta"></div>
+          <div class="zoom-caption-medium" id="zoom-medium"></div>
+        </div>
+        <button type="button" class="zoom-nav" id="zoom-next" aria-label="다음 작품">›</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var WORKS = [{"no": "01", "title": "Flesh on Sale", "dim": "1800 × 600 mm", "price": "KRW 1,000,000", "medium": "매개물: 냉장 쇼케이스 유리, 진공 압축 비닐, 마젠타빛 조명", "src": "../assets/price/w01.webp"}, {"no": "02", "title": "Live (Set of 3)", "dim": "297 × 420 mm (each)", "price": "KRW 800,000", "medium": "매개물: 방범용 감시 카메라 렌즈와 4분할 모니터 액정", "src": "../assets/price/w02.webp"}, {"no": "03", "title": "Neighbor", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "매개물: 마름모꼴 철조망", "src": "../assets/price/w03.webp"}, {"no": "04", "title": "Promenade", "dim": "1500 × 2000 mm", "price": "KRW 1,600,000", "medium": "매개물: 콘크리트 지하 통로와 노출 백열전구 불빛", "src": "../assets/price/w04.webp"}, {"no": "05", "title": "Daycare", "dim": "594 × 841 mm", "price": "KRW 600,000", "medium": "매개물: 어린이 도서관의 반투명 유리 난간", "src": "../assets/price/w05.webp"}, {"no": "06", "title": "Incubator", "dim": "297 × 420 mm", "price": "KRW 300,000", "medium": "매개물: 공공 비상용품 보관함의 투명 강화 유리창", "src": "../assets/price/w06.webp"}, {"no": "07", "title": "Return to Sender", "dim": "1600 × 1200 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 폐건물 현관의 녹슨 우편함과 우편물", "src": "../assets/price/w07.webp"}, {"no": "08", "title": "Jackson Pollock", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "유기된 사물: 창고 외벽에 걸린 추상 회화 두 점과 파란 쓰레기통", "src": "../assets/price/w08.webp"}, {"no": "09", "title": "Off Duty", "dim": "1200 × 1600 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 공원 내 투명 유리 흡연 부스 안의 파란색 대걸레", "src": "../assets/price/w09.webp"}, {"no": "10", "title": "Dining Room", "dim": "700 × 920 mm", "price": "KRW 700,000", "medium": "유기된 사물: 잔디밭 위 하얀 야외 테이블과 의자들", "src": "../assets/price/w10.webp"}, {"no": "11", "title": "VIP Seat", "dim": "420 × 594 mm", "price": "KRW 450,000", "medium": "유기된 사물: 야외 장미 정원에 투기된 사무용 의자", "src": "../assets/price/w11.webp"}, {"no": "12", "title": "Valet", "dim": "900 × 670 mm", "price": "KRW 700,000", "medium": "유기된 사물: 방범 철창 아래 멈춰 선 검은색 구형 벤츠", "src": "../assets/price/w12.webp"}];
+      var totalPages = 3;
+      var pageIndex = 0;
+      var suppressClickUntil = 0;
+      var lastTrigger = null;
+
+      var viewport = document.getElementById("slider-viewport");
+      var track = document.getElementById("slider-track");
+      var prevBtn = document.getElementById("prev-btn");
+      var nextBtn = document.getElementById("next-btn");
+      var indicator = document.getElementById("page-indicator");
+      var dialog = document.getElementById("zoom-dialog");
+
+      function renderPage() {
+        if (!track) return;
+        track.classList.remove("is-dragging");
+        track.style.transform = "translate3d(" + (-pageIndex * 100) + "%, 0, 0)";
+        if (prevBtn) prevBtn.disabled = pageIndex <= 0;
+        if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
+        if (indicator) indicator.textContent = (pageIndex + 1) + " / " + totalPages;
+      }
+
+      function goNextPage() {
+        if (pageIndex < totalPages - 1) {
+          pageIndex += 1;
+          renderPage();
+        }
+      }
+
+      function goPrevPage() {
+        if (pageIndex > 0) {
+          pageIndex -= 1;
+          renderPage();
+        }
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", goPrevPage);
+      if (nextBtn) nextBtn.addEventListener("click", goNextPage);
+
+      if (viewport && track) {
+        var startX = 0, startY = 0, deltaX = 0, tracking = false, lockedHorizontal = false;
+        viewport.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) {
+            tracking = false;
+            return;
+          }
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          deltaX = 0;
+          tracking = true;
+          lockedHorizontal = false;
+        }, { passive: true });
+
+        viewport.addEventListener("touchmove", function (e) {
+          if (!tracking || e.touches.length !== 1) return;
+          var dx = e.touches[0].clientX - startX;
+          var dy = e.touches[0].clientY - startY;
+          if (!lockedHorizontal) {
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+              tracking = false;
+              return;
+            }
+            if (Math.abs(dx) > 10) {
+              lockedHorizontal = true;
+              track.classList.add("is-dragging");
+            }
+          }
+          if (lockedHorizontal) {
+            deltaX = dx;
+            var width = viewport.clientWidth || window.innerWidth;
+            var resist = ((pageIndex === 0 && dx > 0) || (pageIndex === totalPages - 1 && dx < 0)) ? 0.28 : 1;
+            var pct = (-pageIndex * 100) + ((dx * resist) / width) * 100;
+            track.style.transform = "translate3d(" + pct + "%, 0, 0)";
+          }
+        }, { passive: true });
+
+        viewport.addEventListener("touchend", function () {
+          if (!tracking) return;
+          tracking = false;
+          if (lockedHorizontal) {
+            suppressClickUntil = Date.now() + 350;
+            var width = viewport.clientWidth || window.innerWidth;
+            if (deltaX < -Math.min(55, width * 0.14) && pageIndex < totalPages - 1) pageIndex += 1;
+            else if (deltaX > Math.min(55, width * 0.14) && pageIndex > 0) pageIndex -= 1;
+            renderPage();
+          }
+        }, { passive: true });
+
+        viewport.addEventListener("touchcancel", function () {
+          if (!tracking) return;
+          tracking = false;
+          renderPage();
+        }, { passive: true });
+      }
+
+      var zoomImg = document.getElementById("zoom-img");
+      var zoomTitle = document.getElementById("zoom-title");
+      var zoomMeta = document.getElementById("zoom-meta");
+      var zoomMedium = document.getElementById("zoom-medium");
+      var closeBtn = document.getElementById("zoom-close");
+      var zoomPrev = document.getElementById("zoom-prev");
+      var zoomNext = document.getElementById("zoom-next");
+      var stage = document.getElementById("zoom-stage");
+      var currentWork = 0;
+
+      function showWork(idx) {
+        currentWork = (idx + WORKS.length) % WORKS.length;
+        var w = WORKS[currentWork];
+        if (zoomImg) {
+          zoomImg.src = w.src;
+          zoomImg.alt = w.no + ". " + w.title;
+        }
+        if (zoomTitle) zoomTitle.textContent = w.no + ". " + w.title;
+        if (zoomMeta) zoomMeta.textContent = w.dim + "  ·  " + w.price;
+        if (zoomMedium) zoomMedium.textContent = w.medium;
+      }
+
+      if (dialog && typeof dialog.showModal === "function") {
+        var btns = document.querySelectorAll(".thumb-btn[data-index]");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].addEventListener("click", function (e) {
+            if (Date.now() < suppressClickUntil) return;
+            lastTrigger = e.currentTarget;
+            var idx = parseInt(e.currentTarget.getAttribute("data-index"), 10);
+            showWork(idx);
+            dialog.showModal();
+            if (closeBtn) closeBtn.focus();
+          });
+        }
+        dialog.addEventListener("close", function () {
+          if (lastTrigger && typeof lastTrigger.focus === "function") {
+            lastTrigger.focus();
+          }
+        });
+        if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
+        if (zoomPrev) zoomPrev.addEventListener("click", function () { showWork(currentWork - 1); });
+        if (zoomNext) zoomNext.addEventListener("click", function () { showWork(currentWork + 1); });
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog || e.target === stage) dialog.close();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (dialog && dialog.open) {
+          if (e.key === "ArrowLeft") { e.preventDefault(); showWork(currentWork - 1); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); showWork(currentWork + 1); }
+          return;
+        }
+        if (e.key === "ArrowRight") { e.preventDefault(); goNextPage(); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); goPrevPage(); }
+      });
+
+      renderPage();
+    })();
+  </script>
+</body>
+</html>
