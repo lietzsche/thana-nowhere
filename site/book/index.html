@@ -91,7 +91,7 @@
       right: 0;
       z-index: 60;
       padding: max(0.5rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.5rem max(0.75rem, env(safe-area-inset-left));
-      background: rgba(14, 14, 14, 0.9);
+      background: rgba(14, 14, 14, 0.92);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid #242220;
@@ -99,6 +99,15 @@
       grid-template-columns: 44px minmax(0, 1fr) auto;
       align-items: center;
       gap: 0.5rem;
+    }
+
+    /* Prevent position:fixed + backdrop-filter GPU readback flicker during mobile pinch-zoom */
+    @media (hover: none), (pointer: coarse) {
+      .site-topbar {
+        background: rgba(14, 14, 14, 0.97);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
     }
 
     .topbar-icon-btn,
@@ -272,21 +281,103 @@
       overflow: hidden;
     }
 
-    .zoom-rig {
+    .stage-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Decoupled Flat 2D GPU Zoom Overlay (prevents 3D perspective/preserve-3d flicker on mobile WebKit/Blink) */
+    .zoom-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 25;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background-color: transparent;
+    }
+
+    .stage-wrap.is-zoom-layer-on .zoom-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .stage-wrap.is-3d-parked .zoom-overlay {
+      background-color: #0e0e0e;
+    }
+
+    .stage-wrap.is-3d-parked .book-desktop,
+    .stage-wrap.is-3d-parked .book-mobile {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zoom-sheet {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      background-color: #181717;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68);
       transform-origin: 50% 50%;
-      transform: translate3d(0px, 0px, 0) scale(1);
+      transform: translate3d(0px, 0px, 0px) scale(1);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      will-change: transform;
     }
 
-    .zoom-rig.is-zoom-anim {
-      transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+    .zoom-sheet.is-zoom-anim {
+      transition: transform 260ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    .room.is-zoomed .leaf,
-    .room.is-zoomed .m-leaf {
-      will-change: auto;
+    .zoom-slot {
+      position: relative;
+      flex: 1 1 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #181717;
+    }
+
+    .zoom-slot[hidden] {
+      display: none;
+    }
+
+    .zoom-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .zoom-sheet.is-spread .zoom-slot-left::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.04) 5%, transparent 12%);
+    }
+
+    .zoom-sheet.is-spread .zoom-slot-right::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.04) 5%, transparent 12%);
     }
 
     .book-desktop {
@@ -349,14 +440,8 @@
 
     .leaf-face[data-action] { cursor: pointer; }
     .room:not(.is-zoomed) .book-3d[data-align="spread"] .leaf-face { cursor: zoom-in; }
-    .room.is-zoomed .book-desktop,
-    .room.is-zoomed .book-desktop .leaf-face,
-    .room.is-zoomed .book-mobile,
-    .room.is-zoomed .book-mobile .m-leaf { cursor: grab; }
-    .room.is-zoomed.is-panning .book-desktop,
-    .room.is-zoomed.is-panning .book-desktop .leaf-face,
-    .room.is-zoomed.is-panning .book-mobile,
-    .room.is-zoomed.is-panning .book-mobile .m-leaf { cursor: grabbing; }
+    .room.is-zoomed .zoom-overlay { cursor: grab; }
+    .room.is-zoomed.is-panning .zoom-overlay { cursor: grabbing; }
 
     .leaf-front { transform: rotateY(0deg); }
     .leaf-back { transform: rotateY(180deg); }
@@ -463,6 +548,10 @@
       transform: rotateY(0deg);
       cursor: pointer;
       transition: transform var(--turn-dur) var(--turn-ease);
+    }
+
+    .m-leaf.is-turning,
+    .m-leaf.is-dragging {
       will-change: transform;
     }
 
@@ -1171,7 +1260,7 @@
       .m-leaf,
       .m-turn-gloss,
       .m-under-shade,
-      .zoom-rig,
+      .zoom-sheet,
       .nav-btn {
         transition-duration: 0.01ms !important;
       }
@@ -1219,16 +1308,25 @@
   <main class="room" id="main-content">
     <h1 class="sr-only">THANA : SOLO PROJECT 《OUT》 — 3D Curating Book</h1>
 
-    <div class="book-desktop" id="desktop-stage">
-      <div class="zoom-rig" id="zoom-rig-desktop">
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="book-desktop" id="desktop-stage">
         <div class="book-3d" id="book-3d" data-align="right-only"></div>
       </div>
-    </div>
 
-    <div class="book-mobile" id="mobile-stage">
-      <div class="zoom-rig" id="zoom-rig-mobile">
+      <div class="book-mobile" id="mobile-stage">
         <div class="m-book-3d" id="m-book-3d" data-remaining="5">
           <div class="m-book-base" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="zoom-overlay" id="zoom-overlay" aria-hidden="true">
+        <div class="zoom-sheet" id="zoom-sheet">
+          <div class="zoom-slot zoom-slot-left" id="zoom-slot-left">
+            <img id="zoom-img-left" src="../assets/book/p1.webp" width="2025" height="2865" alt="" decoding="sync" />
+          </div>
+          <div class="zoom-slot zoom-slot-right" id="zoom-slot-right" hidden>
+            <img id="zoom-img-right" src="../assets/book/p2.webp" width="2025" height="2865" alt="" decoding="sync" />
+          </div>
         </div>
       </div>
     </div>
@@ -1568,12 +1666,16 @@
       var mqMobile = window.matchMedia("(max-width: 767px) and (orientation: portrait), (max-width: 639px)");
       var mqReduce = window.matchMedia("(prefers-reduced-motion: reduce)");
       var roomEl = document.getElementById("main-content");
+      var stageWrap = document.getElementById("stage-wrap");
       var desktopStage = document.getElementById("desktop-stage");
-      var zoomRigDesktop = document.getElementById("zoom-rig-desktop");
       var book3d = document.getElementById("book-3d");
       var mobileStage = document.getElementById("mobile-stage");
-      var zoomRigMobile = document.getElementById("zoom-rig-mobile");
       var mBook3d = document.getElementById("m-book-3d");
+      var zoomOverlay = document.getElementById("zoom-overlay");
+      var zoomSheet = document.getElementById("zoom-sheet");
+      var zoomSlotRight = document.getElementById("zoom-slot-right");
+      var zoomImgLeft = document.getElementById("zoom-img-left");
+      var zoomImgRight = document.getElementById("zoom-img-right");
       var prevBtn = document.getElementById("prev-btn");
       var nextBtn = document.getElementById("next-btn");
       var indicator = document.getElementById("page-indicator");
@@ -1699,13 +1801,21 @@
       var zTimer = null;
       var turnTimer = null;
       var glossTimer = null;
-      var zoomAnimTimer = null;
+      var zoomExitTimer = null;
+      var zoomRafId = 0;
       var suppressClickUntil = 0;
+      var lastTouchTime = 0;
+      var lastZoomInTime = 0;
 
-      // High-Res Zoom & Pan State (1.0x .. 3.2x)
+      // Flicker-Free Decoupled 2D High-Res Zoom & Pan State (1.0x .. 3.2x)
       var zoomScale = 1;
       var panX = 0;
       var panY = 0;
+      var baseBookW = 320;
+      var baseBookH = 450;
+      var baseOffsetX = 0;
+      var baseOffsetY = 0;
+      var zoomLayerActive = false;
       var MIN_ZOOM = 1;
       var TARGET_ZOOM = 2.25;
       var MAX_ZOOM = 3.2;
@@ -1721,69 +1831,100 @@
         spreadIndex = mobileToSpread(mobileIndex);
       }
 
-      function getActiveStage() {
-        return isMobileMode() ? mobileStage : desktopStage;
-      }
-
-      function getActiveRig() {
-        return isMobileMode() ? zoomRigMobile : zoomRigDesktop;
-      }
-
-      function getVisibleBookMetrics() {
+      // Pre-warm & decode flat 2D zoom images ahead of time so zooming never flashes a blank/undecoded texture
+      function syncZoomSheetImages() {
+        if (!zoomImgLeft || !zoomSheet) return;
+        var pLeftIdx = 0;
+        var pRightIdx = -1;
         if (isMobileMode()) {
-          var mw = mBook3d ? mBook3d.offsetWidth : 320;
-          var mh = mBook3d ? mBook3d.offsetHeight : 450;
-          return { w: mw, h: mh };
+          pLeftIdx = mobileIndex;
+        } else if (spreadIndex <= 0) {
+          pLeftIdx = 0;
+        } else if (spreadIndex >= maxSpread) {
+          pLeftIdx = totalPages - 1;
+        } else {
+          pLeftIdx = 2 * spreadIndex - 1;
+          if (2 * spreadIndex < totalPages) pRightIdx = 2 * spreadIndex;
         }
-        var dw = book3d ? book3d.offsetWidth : 640;
-        var dh = book3d ? book3d.offsetHeight : 450;
-        var singleCover = (spreadIndex === 0 || spreadIndex === maxSpread);
-        return { w: singleCover ? (dw * 0.5) : dw, h: dh };
+
+        var leftMeta = BOOK_PAGES[pLeftIdx];
+        if (leftMeta && zoomImgLeft.getAttribute("data-cur") !== leftMeta.src) {
+          zoomImgLeft.src = leftMeta.src;
+          zoomImgLeft.setAttribute("data-cur", leftMeta.src);
+          if (typeof zoomImgLeft.decode === "function") zoomImgLeft.decode().catch(function () {});
+        }
+
+        if (pRightIdx >= 0 && BOOK_PAGES[pRightIdx] && zoomImgRight && zoomSlotRight) {
+          var rightMeta = BOOK_PAGES[pRightIdx];
+          zoomSlotRight.hidden = false;
+          zoomSheet.classList.add("is-spread");
+          if (zoomImgRight.getAttribute("data-cur") !== rightMeta.src) {
+            zoomImgRight.src = rightMeta.src;
+            zoomImgRight.setAttribute("data-cur", rightMeta.src);
+            if (typeof zoomImgRight.decode === "function") zoomImgRight.decode().catch(function () {});
+          }
+        } else if (zoomSlotRight) {
+          zoomSlotRight.hidden = true;
+          zoomSheet.classList.remove("is-spread");
+        }
+      }
+
+      function measureBaseBookInWrap() {
+        if (!stageWrap) return;
+        var wRect = stageWrap.getBoundingClientRect();
+        var visLeft = wRect.left, visTop = wRect.top, visW = 320, visH = 450;
+
+        if (isMobileMode() && mBook3d) {
+          var mRect = mBook3d.getBoundingClientRect();
+          visLeft = mRect.left; visTop = mRect.top; visW = mRect.width; visH = mRect.height;
+        } else if (book3d && desktopStage) {
+          var dRect = desktopStage.getBoundingClientRect();
+          var dStyle = window.getComputedStyle(desktopStage);
+          var padL = parseFloat(dStyle.paddingLeft) || 0;
+          var padR = parseFloat(dStyle.paddingRight) || 0;
+          var padT = parseFloat(dStyle.paddingTop) || 0;
+          var padB = parseFloat(dStyle.paddingBottom) || 0;
+          var contentCx = dRect.left + padL + (dRect.width - padL - padR) * 0.5;
+          var contentCy = dRect.top + padT + (dRect.height - padT - padB) * 0.5;
+          var bSizeRect = book3d.getBoundingClientRect();
+          var fullW = bSizeRect.width || book3d.offsetWidth;
+          var fullH = bSizeRect.height || book3d.offsetHeight;
+          visW = (spreadIndex <= 0 || spreadIndex >= maxSpread) ? (fullW * 0.5) : fullW;
+          visH = fullH;
+          visLeft = contentCx - visW * 0.5;
+          visTop = contentCy - visH * 0.5;
+        }
+
+        if (visW > 10 && visH > 10) {
+          baseBookW = visW;
+          baseBookH = visH;
+          baseOffsetX = (visLeft + visW * 0.5) - (wRect.left + wRect.width * 0.5);
+          baseOffsetY = (visTop + visH * 0.5) - (wRect.top + wRect.height * 0.5);
+          if (zoomSheet) {
+            zoomSheet.style.width = baseBookW.toFixed(2) + "px";
+            zoomSheet.style.height = baseBookH.toFixed(2) + "px";
+            if (!zoomLayerActive && zoomScale <= 1.01) {
+              zoomSheet.style.transform = "translate3d(" + baseOffsetX.toFixed(2) + "px, " + baseOffsetY.toFixed(2) + "px, 0px) scale(1)";
+            }
+          }
+        }
       }
 
       function clampPanValues(s, px, py) {
-        if (s <= 1.01) return { x: 0, y: 0 };
-        var st = getActiveStage();
-        var sw = st ? st.clientWidth : window.innerWidth;
-        var sh = st ? st.clientHeight : window.innerHeight;
-        var bm = getVisibleBookMetrics();
+        if (s <= 1.005) return { x: 0, y: 0 };
+        var sw = stageWrap ? stageWrap.clientWidth : window.innerWidth;
+        var sh = stageWrap ? stageWrap.clientHeight : window.innerHeight;
         var pad = 36;
-        var maxX = Math.max(0, (bm.w * s - sw) * 0.5 + pad);
-        var maxY = Math.max(0, (bm.h * s - sh) * 0.5 + pad);
+        var maxX = Math.max(0, (baseBookW * s - sw) * 0.5 + pad);
+        var maxY = Math.max(0, (baseBookH * s - sh) * 0.5 + pad);
         return {
           x: Math.max(-maxX, Math.min(maxX, px)),
           y: Math.max(-maxY, Math.min(maxY, py)),
         };
       }
 
-      function applyZoomTransform(animate, announce) {
-        var rig = getActiveRig();
-        var otherRig = isMobileMode() ? zoomRigDesktop : zoomRigMobile;
-        if (otherRig) {
-          otherRig.classList.remove("is-zoom-anim");
-          otherRig.style.transform = "translate3d(0px, 0px, 0) scale(1)";
-        }
-        if (!rig) return;
-        var isZ = zoomScale > 1.01;
-        if (!isZ) { zoomScale = 1; panX = 0; panY = 0; }
-        else {
-          var cl = clampPanValues(zoomScale, panX, panY);
-          panX = cl.x; panY = cl.y;
-        }
+      function updateZoomUiControls(isZ, announce) {
         if (roomEl) roomEl.classList.toggle("is-zoomed", isZ);
-        if (zoomAnimTimer) { window.clearTimeout(zoomAnimTimer); zoomAnimTimer = null; }
-        if (animate) {
-          rig.classList.add("is-zoom-anim");
-          zoomAnimTimer = window.setTimeout(function () {
-            rig.classList.remove("is-zoom-anim");
-          }, 300);
-        } else {
-          rig.classList.remove("is-zoom-anim");
-        }
-        rig.style.transform = isZ
-          ? ("translate3d(" + panX.toFixed(1) + "px, " + panY.toFixed(1) + "px, 0) scale(" + zoomScale.toFixed(3) + ")")
-          : "translate3d(0px, 0px, 0) scale(1)";
-
         if (zoomToggleBtn) {
           zoomToggleBtn.setAttribute("aria-pressed", isZ ? "true" : "false");
           zoomToggleBtn.textContent = isZ ? ("축소 " + Math.round(zoomScale * 100) + "%") : "확대 +";
@@ -1796,34 +1937,127 @@
         }
       }
 
+      function ensureZoomLayerMounted() {
+        if (!stageWrap || !zoomSheet) return;
+        if (zoomExitTimer) { window.clearTimeout(zoomExitTimer); zoomExitTimer = null; }
+        if (!zoomLayerActive) {
+          syncZoomSheetImages();
+          measureBaseBookInWrap();
+          zoomSheet.classList.remove("is-zoom-anim");
+          zoomSheet.style.transform = "translate3d(" + baseOffsetX.toFixed(2) + "px, " + baseOffsetY.toFixed(2) + "px, 0px) scale(1)";
+          stageWrap.classList.add("is-zoom-layer-on");
+          void zoomSheet.offsetWidth; // commit 1x pose before transition
+          zoomLayerActive = true;
+          // Park 3D stage 1 frame AFTER flat 2D layer is painted to prevent 1-frame texture gap
+          window.requestAnimationFrame(function () {
+            if (zoomLayerActive && zoomScale > 1.005 && stageWrap) {
+              stageWrap.classList.add("is-3d-parked");
+            }
+          });
+        }
+      }
+
+      function commitZoomSheetTransform() {
+        zoomRafId = 0;
+        if (!zoomSheet) return;
+        var tx = baseOffsetX + panX;
+        var ty = baseOffsetY + panY;
+        zoomSheet.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0px) scale(" + zoomScale.toFixed(4) + ")";
+      }
+
+      function scheduleZoomSheetTransform() {
+        if (!zoomRafId) {
+          zoomRafId = window.requestAnimationFrame(commitZoomSheetTransform);
+        }
+      }
+
+      function applyZoomTransform(animate, announce) {
+        if (!zoomSheet || !stageWrap) return;
+        var isZ = zoomScale > 1.01;
+        if (!isZ) {
+          resetZoom(animate, announce);
+          return;
+        }
+        ensureZoomLayerMounted();
+        var cl = clampPanValues(zoomScale, panX, panY);
+        panX = cl.x;
+        panY = cl.y;
+        updateZoomUiControls(true, announce);
+
+        if (animate) {
+          if (zoomRafId) { window.cancelAnimationFrame(zoomRafId); zoomRafId = 0; }
+          zoomSheet.classList.add("is-zoom-anim");
+          commitZoomSheetTransform();
+        } else {
+          zoomSheet.classList.remove("is-zoom-anim");
+          scheduleZoomSheetTransform();
+        }
+      }
+
+      function unmountZoomLayerNow() {
+        if (zoomExitTimer) { window.clearTimeout(zoomExitTimer); zoomExitTimer = null; }
+        if (zoomRafId) { window.cancelAnimationFrame(zoomRafId); zoomRafId = 0; }
+        zoomLayerActive = false;
+        if (stageWrap) {
+          stageWrap.classList.remove("is-3d-parked");
+          stageWrap.classList.remove("is-zoom-layer-on");
+        }
+        if (zoomSheet) {
+          zoomSheet.classList.remove("is-zoom-anim");
+        }
+      }
+
       function resetZoom(animate, announce) {
-        if (zoomScale <= 1.01 && panX === 0 && panY === 0) return;
+        if (!zoomLayerActive && zoomScale <= 1.01) return;
         zoomScale = 1;
         panX = 0;
         panY = 0;
-        applyZoomTransform(Boolean(animate), Boolean(announce));
+        updateZoomUiControls(false, Boolean(announce));
+
+        if (!animate || !zoomLayerActive || !zoomSheet || !stageWrap || (mqReduce && mqReduce.matches)) {
+          unmountZoomLayerNow();
+          return;
+        }
+
+        // Unpark 3D book underneath BEFORE flat zoom layer finishes settling to 1x so exit never blinks
+        stageWrap.classList.remove("is-3d-parked");
+        zoomSheet.classList.add("is-zoom-anim");
+        commitZoomSheetTransform();
+        if (zoomExitTimer) window.clearTimeout(zoomExitTimer);
+        zoomExitTimer = window.setTimeout(function () {
+          if (zoomScale <= 1.01) unmountZoomLayerNow();
+        }, 280);
+      }
+
+      if (zoomSheet) {
+        zoomSheet.addEventListener("transitionend", function (e) {
+          if (e.target !== zoomSheet) return;
+          zoomSheet.classList.remove("is-zoom-anim");
+          if (zoomScale <= 1.01) unmountZoomLayerNow();
+        });
       }
 
       function zoomToPoint(targetScale, clientX, clientY, centerTarget, animate, announce) {
-        var st = getActiveStage();
-        if (!st) return;
+        if (!stageWrap) return;
         var s = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, targetScale));
-        var rect = st.getBoundingClientRect();
-        var cx = rect.left + rect.width * 0.5;
-        var cy = rect.top + rect.height * 0.5;
-        var vx = (typeof clientX === "number") ? (clientX - cx) : 0;
-        var vy = (typeof clientY === "number") ? (clientY - cy) : 0;
+        if (s <= 1.015) {
+          resetZoom(animate, announce);
+          return;
+        }
+        ensureZoomLayerMounted();
+        var rect = stageWrap.getBoundingClientRect();
+        var bookCenterX = rect.left + rect.width * 0.5 + baseOffsetX;
+        var bookCenterY = rect.top + rect.height * 0.5 + baseOffsetY;
+        var vx = (typeof clientX === "number") ? (clientX - bookCenterX) : 0;
+        var vy = (typeof clientY === "number") ? (clientY - bookCenterY) : 0;
 
-        if (s <= 1.02) {
-          zoomScale = 1;
-          panX = 0;
-          panY = 0;
-        } else if (centerTarget && zoomScale <= 1.02) {
-          // Smart paragraph centering on click / double-tap
+        if (centerTarget && zoomScale <= 1.02) {
+          lastZoomInTime = Date.now();
           panX = -vx * s * 0.85;
           panY = -vy * s * 0.85;
           zoomScale = s;
         } else {
+          if (zoomScale <= 1.02 && s > 1.02) lastZoomInTime = Date.now();
           var ratio = s / zoomScale;
           panX = vx - (vx - panX) * ratio;
           panY = vy - (vy - panY) * ratio;
@@ -1837,10 +2071,8 @@
           if (zoomScale > 1.01) {
             resetZoom(true, true);
           } else {
-            var st = getActiveStage();
             var fx, fy;
-            if (isMobileMode() && st && mBook3d && mobileIndex >= 1 && mobileIndex <= 4) {
-              // Frame the Korean essay column cleanly when tapping Zoom button on mobile text pages
+            if (isMobileMode() && mBook3d && mobileIndex >= 1 && mobileIndex <= 4) {
               var mr = mBook3d.getBoundingClientRect();
               fx = mr.left + mr.width * 0.63;
               fy = mr.top + mr.height * 0.28;
@@ -1982,6 +2214,8 @@
           if (nextBtn) nextBtn.disabled = spreadIndex >= maxSpread;
           if (indicator) indicator.textContent = getSpreadLabel(spreadIndex);
         }
+        syncZoomSheetImages();
+        if (!zoomLayerActive) measureBaseBookInWrap();
         syncUrl();
       }
 
@@ -2022,43 +2256,196 @@
       if (prevBtn) prevBtn.addEventListener("click", goPrev);
       if (nextBtn) nextBtn.addEventListener("click", goNext);
 
-      // Desktop Stage: Click-to-Zoom on inner spread paragraphs, Outer-Margin Flip, Grab-Pan, Wheel & Double-Click
-      if (desktopStage && book3d) {
-        var dPanActive = false, dPanMoved = false, dPanStartX = 0, dPanStartY = 0, dOriginPanX = 0, dOriginPanY = 0;
+      // Unified StageWrap Pinch-Zoom, Zoomed Pan, Mouse Grab-Pan, Wheel & iOS Safari Gesture Isolation
+      var activePinch = false, pinchStartDist = 1, pinchStartScale = 1, pinchMidX = 0, pinchMidY = 0;
+      var activeTouchPan = false, tPanMoved = false, tPanStartX = 0, tPanStartY = 0, tOrigPanX = 0, tOrigPanY = 0;
+      var zOverlayTapTime = 0, zOverlayTapX = 0, zOverlayTapY = 0;
 
-        desktopStage.addEventListener("pointerdown", function (e) {
-          if (e.pointerType !== "mouse" || e.button !== 0 || zoomScale <= 1.01) return;
-          dPanActive = true;
-          dPanMoved = false;
-          dPanStartX = e.clientX;
-          dPanStartY = e.clientY;
-          dOriginPanX = panX;
-          dOriginPanY = panY;
-          if (roomEl) roomEl.classList.add("is-panning");
-          desktopStage.setPointerCapture(e.pointerId);
+      if (stageWrap) {
+        // Prevent iOS Safari / WKWebView native gesture zoom from fighting our custom 2D zoom plane
+        ["gesturestart", "gesturechange", "gestureend"].forEach(function (evName) {
+          stageWrap.addEventListener(evName, function (e) {
+            e.preventDefault();
+          }, { passive: false });
         });
 
-        desktopStage.addEventListener("pointermove", function (e) {
-          if (!dPanActive) return;
-          var dx = e.clientX - dPanStartX;
-          var dy = e.clientY - dPanStartY;
-          if (!dPanMoved && Math.hypot(dx, dy) > 4) dPanMoved = true;
-          if (dPanMoved) {
-            panX = dOriginPanX + dx;
-            panY = dOriginPanY + dy;
-            applyZoomTransform(false, false);
+        stageWrap.addEventListener("touchstart", function (e) {
+          lastTouchTime = Date.now();
+          if (e.touches.length >= 2) {
+            activeTouchPan = false;
+            activePinch = true;
+            pinchStartDist = Math.max(20, Math.hypot(
+              e.touches[1].clientX - e.touches[0].clientX,
+              e.touches[1].clientY - e.touches[0].clientY
+            ));
+            pinchStartScale = zoomScale;
+            pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+            pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+            return;
+          }
+          if (e.touches.length === 1 && zoomScale > 1.01) {
+            activeTouchPan = true;
+            tPanMoved = false;
+            tPanStartX = e.touches[0].clientX;
+            tPanStartY = e.touches[0].clientY;
+            tOrigPanX = panX;
+            tOrigPanY = panY;
+          }
+        }, { passive: true });
+
+        stageWrap.addEventListener("touchmove", function (e) {
+          if (activePinch && e.touches.length >= 2) {
+            if (e.cancelable) e.preventDefault();
+            var dist = Math.max(20, Math.hypot(
+              e.touches[1].clientX - e.touches[0].clientX,
+              e.touches[1].clientY - e.touches[0].clientY
+            ));
+            var midX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+            var midY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+            panX += (midX - pinchMidX);
+            panY += (midY - pinchMidY);
+            pinchMidX = midX;
+            pinchMidY = midY;
+            var nextS = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, pinchStartScale * (dist / pinchStartDist)));
+            if (nextS > 1.015 || zoomLayerActive) {
+              ensureZoomLayerMounted();
+              var rect = stageWrap.getBoundingClientRect();
+              var bcX = rect.left + rect.width * 0.5 + baseOffsetX;
+              var bcY = rect.top + rect.height * 0.5 + baseOffsetY;
+              var vx = midX - bcX;
+              var vy = midY - bcY;
+              var ratio = nextS / zoomScale;
+              panX = vx - (vx - panX) * ratio;
+              panY = vy - (vy - panY) * ratio;
+              zoomScale = nextS;
+              var cl = clampPanValues(zoomScale, panX, panY);
+              panX = cl.x; panY = cl.y;
+              updateZoomUiControls(zoomScale > 1.01, false);
+              if (zoomSheet) zoomSheet.classList.remove("is-zoom-anim");
+              scheduleZoomSheetTransform();
+            }
+            return;
+          }
+          if (activeTouchPan && e.touches.length === 1 && zoomScale > 1.01) {
+            if (e.cancelable) e.preventDefault();
+            var pdx = e.touches[0].clientX - tPanStartX;
+            var pdy = e.touches[0].clientY - tPanStartY;
+            if (!tPanMoved && Math.hypot(pdx, pdy) > 5) tPanMoved = true;
+            if (tPanMoved) {
+              var clPan = clampPanValues(zoomScale, tOrigPanX + pdx, tOrigPanY + pdy);
+              panX = clPan.x;
+              panY = clPan.y;
+              if (zoomSheet) zoomSheet.classList.remove("is-zoom-anim");
+              scheduleZoomSheetTransform();
+            }
+          }
+        }, { passive: false });
+
+        stageWrap.addEventListener("touchend", function (e) {
+          lastTouchTime = Date.now();
+          if (activePinch) {
+            if (e.touches.length < 2) {
+              activePinch = false;
+              if (zoomScale < 1.06) resetZoom(true, false);
+              else updateZoomUiControls(true, true);
+            }
+            return;
+          }
+          if (activeTouchPan) {
+            activeTouchPan = false;
+            if (!tPanMoved && e.changedTouches && e.changedTouches.length === 1) {
+              var tx = e.changedTouches[0].clientX;
+              var ty = e.changedTouches[0].clientY;
+              var nowZ = Date.now();
+              if (nowZ - lastZoomInTime < 260) return;
+              if (nowZ - zOverlayTapTime < 320 && Math.hypot(tx - zOverlayTapX, ty - zOverlayTapY) < 32) {
+                zOverlayTapTime = 0;
+                suppressClickUntil = nowZ + 400;
+                resetZoom(true, true);
+              } else {
+                zOverlayTapTime = nowZ; zOverlayTapX = tx; zOverlayTapY = ty;
+              }
+            }
+          }
+        }, { passive: true });
+
+        stageWrap.addEventListener("touchcancel", function () {
+          activePinch = false;
+          activeTouchPan = false;
+        }, { passive: true });
+
+        // Mouse Grab-to-Pan & Double-Click Zoom-Out on Zoom Overlay
+        var mGrabActive = false, mGrabMoved = false, mGrabSX = 0, mGrabSY = 0, mGrabOX = 0, mGrabOY = 0;
+        stageWrap.addEventListener("pointerdown", function (e) {
+          if (e.pointerType !== "mouse" || e.button !== 0 || zoomScale <= 1.01) return;
+          mGrabActive = true;
+          mGrabMoved = false;
+          mGrabSX = e.clientX;
+          mGrabSY = e.clientY;
+          mGrabOX = panX;
+          mGrabOY = panY;
+          if (roomEl) roomEl.classList.add("is-panning");
+          stageWrap.setPointerCapture(e.pointerId);
+        });
+
+        stageWrap.addEventListener("pointermove", function (e) {
+          if (!mGrabActive) return;
+          var dx = e.clientX - mGrabSX;
+          var dy = e.clientY - mGrabSY;
+          if (!mGrabMoved && Math.hypot(dx, dy) > 4) mGrabMoved = true;
+          if (mGrabMoved) {
+            var cl = clampPanValues(zoomScale, mGrabOX + dx, mGrabOY + dy);
+            panX = cl.x;
+            panY = cl.y;
+            if (zoomSheet) zoomSheet.classList.remove("is-zoom-anim");
+            scheduleZoomSheetTransform();
           }
         });
 
-        function endDesktopPan() {
-          if (!dPanActive) return;
-          dPanActive = false;
+        function endMouseGrab() {
+          if (!mGrabActive) return;
+          mGrabActive = false;
           if (roomEl) roomEl.classList.remove("is-panning");
-          if (dPanMoved) suppressClickUntil = Date.now() + 260;
+          if (mGrabMoved) suppressClickUntil = Date.now() + 260;
         }
-        desktopStage.addEventListener("pointerup", endDesktopPan);
-        desktopStage.addEventListener("pointercancel", endDesktopPan);
+        stageWrap.addEventListener("pointerup", endMouseGrab);
+        stageWrap.addEventListener("pointercancel", endMouseGrab);
 
+        stageWrap.addEventListener("dblclick", function (e) {
+          e.preventDefault();
+          // Ignore synthesized dblclick right after touch double-tap (already handled in touchend)
+          if (Date.now() - lastTouchTime < 650) return;
+          if (zoomScale > 1.01) {
+            // If click #1 of this mouse double-click just zoomed in, keep the new zoom instead of toggling back out
+            if (Date.now() - lastZoomInTime < 380) return;
+            suppressClickUntil = Date.now() + 360;
+            resetZoom(true, true);
+          } else {
+            zoomToPoint(TARGET_ZOOM, e.clientX, e.clientY, true, true, true);
+          }
+        });
+
+        stageWrap.addEventListener("wheel", function (e) {
+          if (readerDialog && readerDialog.open) return;
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            var factor = Math.exp(-e.deltaY * 0.0045);
+            zoomToPoint(zoomScale * factor, e.clientX, e.clientY, false, false, false);
+            return;
+          }
+          if (zoomScale > 1.01) {
+            e.preventDefault();
+            var cl = clampPanValues(zoomScale, panX - e.deltaX, panY - e.deltaY);
+            panX = cl.x;
+            panY = cl.y;
+            if (zoomSheet) zoomSheet.classList.remove("is-zoom-anim");
+            scheduleZoomSheetTransform();
+          }
+        }, { passive: false });
+      }
+
+      // Desktop Stage (1x 3D Spread): Click inner reading column -> Zoom 2.25x; Click outer 22% edge -> Flip; 1-finger touch drag -> Flip
+      if (desktopStage && book3d) {
         book3d.addEventListener("click", function (e) {
           if (Date.now() < suppressClickUntil || zoomScale > 1.01) return;
           var face = e.target instanceof Element ? e.target.closest(".leaf-face") : null;
@@ -2067,39 +2454,18 @@
           var fRect = face.getBoundingClientRect();
           var relX = fRect.width > 0 ? ((e.clientX - fRect.left) / fRect.width) : 0.5;
 
-          // On text spreads (Pages 2-3 & 4-5), clicking the reading column zooms 2.25x directly onto that paragraph;
-          // clicking the outer 22% page edge flips the page immediately.
           var isTextSpread = (spreadIndex > 0 && spreadIndex < maxSpread);
           if (isTextSpread) {
-            if (action === "next" && relX >= 0.78) {
-              goNext();
-            } else if (action === "prev" && relX <= 0.22) {
-              goPrev();
-            } else {
-              zoomToPoint(TARGET_ZOOM, e.clientX, e.clientY, true, true, true);
-            }
+            if (action === "next" && relX >= 0.78) goNext();
+            else if (action === "prev" && relX <= 0.22) goPrev();
+            else zoomToPoint(TARGET_ZOOM, e.clientX, e.clientY, true, true, true);
             return;
           }
-
-          // On Front Cover / Back Cover, single click flips open/closed
           if (action === "next") goNext();
           else if (action === "prev") goPrev();
         });
 
-        desktopStage.addEventListener("dblclick", function (e) {
-          e.preventDefault();
-          if (zoomScale > 1.01) {
-            resetZoom(true, true);
-          } else {
-            zoomToPoint(TARGET_ZOOM, e.clientX, e.clientY, true, true, true);
-          }
-        });
-
-        // Touch gestures on Landscape / Tablet 2-page spread (Pinch-Zoom + Pan + 1-Finger 3D Leaf Drag)
         var dsX = 0, dsY = 0, dsT = 0, dsDx = 0, dsTrack = false, dsLock = false, dsLeaf = null, dsDir = 0;
-        var dsPinch = false, dsPinchDist = 1, dsPinchScale = 1, dsPinchMidX = 0, dsPinchMidY = 0;
-        var dsTouchPan = false, dsTPanX = 0, dsTPanY = 0, dsTOrigX = 0, dsTOrigY = 0, dsTapTime = 0, dsTapX = 0, dsTapY = 0;
-
         function resetDesktopDrag() {
           if (!dsTrack) return;
           dsTrack = false; dsLock = false; dsLeaf = null; dsDir = 0;
@@ -2107,27 +2473,8 @@
         }
 
         desktopStage.addEventListener("touchstart", function (e) {
-          if (isMobileMode()) return;
-          if (e.touches.length === 2) {
-            resetDesktopDrag();
-            dsTouchPan = false;
-            dsPinch = true;
-            dsPinchDist = Math.max(20, Math.hypot(
-              e.touches[1].clientX - e.touches[0].clientX,
-              e.touches[1].clientY - e.touches[0].clientY
-            ));
-            dsPinchScale = zoomScale;
-            dsPinchMidX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
-            dsPinchMidY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
-            return;
-          }
-          if (e.touches.length !== 1) return;
-          if (zoomScale > 1.01) {
-            dsTouchPan = true;
-            dsTPanX = e.touches[0].clientX;
-            dsTPanY = e.touches[0].clientY;
-            dsTOrigX = panX;
-            dsTOrigY = panY;
+          if (isMobileMode() || zoomScale > 1.01 || e.touches.length !== 1) {
+            if (dsTrack) resetDesktopDrag();
             return;
           }
           dsX = e.touches[0].clientX; dsY = e.touches[0].clientY; dsT = Date.now();
@@ -2135,25 +2482,8 @@
         }, { passive: true });
 
         desktopStage.addEventListener("touchmove", function (e) {
-          if (isMobileMode()) return;
-          if (dsPinch && e.touches.length === 2) {
-            var dist = Math.max(20, Math.hypot(
-              e.touches[1].clientX - e.touches[0].clientX,
-              e.touches[1].clientY - e.touches[0].clientY
-            ));
-            var midX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
-            var midY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
-            panX += (midX - dsPinchMidX);
-            panY += (midY - dsPinchMidY);
-            dsPinchMidX = midX;
-            dsPinchMidY = midY;
-            zoomToPoint(dsPinchScale * (dist / dsPinchDist), midX, midY, false, false, false);
-            return;
-          }
-          if (dsTouchPan && e.touches.length === 1) {
-            panX = dsTOrigX + (e.touches[0].clientX - dsTPanX);
-            panY = dsTOrigY + (e.touches[0].clientY - dsTPanY);
-            applyZoomTransform(false, false);
+          if (isMobileMode() || activePinch || zoomScale > 1.01) {
+            if (dsTrack) resetDesktopDrag();
             return;
           }
           if (!dsTrack || e.touches.length !== 1) { resetDesktopDrag(); return; }
@@ -2169,6 +2499,7 @@
             }
           }
           if (dsLock) {
+            if (e.cancelable) e.preventDefault();
             dsDx = dx;
             if (dsLeaf) {
               var pw = Math.max(160, (book3d.clientWidth || 400) * 0.5);
@@ -2177,32 +2508,9 @@
               dsLeaf.style.transform = "rotateY(" + ang.toFixed(2) + "deg)";
             }
           }
-        }, { passive: true });
+        }, { passive: false });
 
-        desktopStage.addEventListener("touchend", function (e) {
-          if (dsPinch) {
-            if (e.touches.length < 2) {
-              dsPinch = false;
-              if (zoomScale < 1.06) resetZoom(true, false);
-            }
-            return;
-          }
-          if (dsTouchPan) {
-            dsTouchPan = false;
-            if (e.changedTouches && e.changedTouches.length === 1) {
-              var tx = e.changedTouches[0].clientX, ty = e.changedTouches[0].clientY;
-              if (Math.hypot(tx - dsTPanX, ty - dsTPanY) < 10) {
-                var nowT = Date.now();
-                if (nowT - dsTapTime < 300 && Math.hypot(tx - dsTapX, ty - dsTapY) < 28) {
-                  resetZoom(true, true);
-                  dsTapTime = 0;
-                } else {
-                  dsTapTime = nowT; dsTapX = tx; dsTapY = ty;
-                }
-              }
-            }
-            return;
-          }
+        desktopStage.addEventListener("touchend", function () {
           if (!dsTrack) return;
           dsTrack = false;
           if (dsLock) {
@@ -2230,36 +2538,13 @@
             dsLock = false; dsLeaf = null; dsDir = 0;
           }
         }, { passive: true });
-        desktopStage.addEventListener("touchcancel", function () {
-          dsPinch = false; dsTouchPan = false; resetDesktopDrag();
-        }, { passive: true });
+        desktopStage.addEventListener("touchcancel", resetDesktopDrag, { passive: true });
       }
 
-      // Wheel Handler (Ctrl+Wheel Zooms 1x..3.2x on both stages; plain Wheel pans when zoomed)
-      function handleStageWheel(e) {
-        if (readerDialog && readerDialog.open) return;
-        if (e.ctrlKey || e.metaKey) {
-          e.preventDefault();
-          var factor = Math.exp(-e.deltaY * 0.0045);
-          zoomToPoint(zoomScale * factor, e.clientX, e.clientY, false, false, false);
-          return;
-        }
-        if (zoomScale > 1.01) {
-          e.preventDefault();
-          panX -= e.deltaX;
-          panY -= e.deltaY;
-          applyZoomTransform(false, false);
-        }
-      }
-      if (desktopStage) desktopStage.addEventListener("wheel", handleStageWheel, { passive: false });
-      if (mobileStage) mobileStage.addEventListener("wheel", handleStageWheel, { passive: false });
-
-      // Mobile Single-Page: 1:1 3D Turn + Pinch-Zoom + Double-Tap Paragraph Zoom + Bounded Pan
+      // Mobile Single-Page (1x 3D Book): 1:1 3D Turn + Outer-Margin Flip + Inner Double-Tap Paragraph Zoom
       if (mobileStage && mBook3d) {
         var startX = 0, startY = 0, startTime = 0, deltaX = 0, lastProgress = 0;
         var tracking = false, lockedHorizontal = false, dragDir = 0;
-        var mPinching = false, mPinchStartDist = 1, mPinchStartScale = 1, mPinchMidX = 0, mPinchMidY = 0;
-        var mPanning = false, mPanMoved = false, mPanStartX = 0, mPanStartY = 0, mOrigPanX = 0, mOrigPanY = 0;
         var lastTapTime = 0, lastTapX = 0, lastTapY = 0;
 
         function applyMobileDrag(dx) {
@@ -2383,13 +2668,13 @@
               var ratio = (clientX - rect.left) / rect.width;
               var cy = typeof clientY === "number" ? clientY : (rect.top + rect.height * 0.5);
               var nowTap = Date.now();
-              var isDoubleTap = (nowTap - lastTapTime < 300) && (Math.hypot(clientX - lastTapX, cy - lastTapY) < 30);
+              var isDoubleTap = (nowTap - lastTapTime < 320) && (Math.hypot(clientX - lastTapX, cy - lastTapY) < 32);
 
-              // Inner reading area double-tap zooms 2.25x right onto the tapped paragraph!
               var nextZone = (mobileIndex === 0) ? 0.36 : 0.75;
               var prevZone = (mobileIndex === totalPages - 1) ? 0.64 : 0.25;
               if (isDoubleTap && ratio > 0.2 && ratio < 0.8) {
                 lastTapTime = 0;
+                zOverlayTapTime = 0;
                 suppressClickUntil = nowTap + 340;
                 zoomToPoint(TARGET_ZOOM, clientX, cy, true, true, true);
                 return;
@@ -2411,29 +2696,9 @@
           }
         }
 
-        // Touch listeners (Pinch-to-Zoom + Pan when zoomed + 1:1 3D Turn at 1x)
         mobileStage.addEventListener("touchstart", function (e) {
-          if (e.touches.length === 2) {
-            resetMobileDrag();
-            mPanning = false;
-            mPinching = true;
-            mPinchStartDist = Math.max(20, Math.hypot(
-              e.touches[1].clientX - e.touches[0].clientX,
-              e.touches[1].clientY - e.touches[0].clientY
-            ));
-            mPinchStartScale = zoomScale;
-            mPinchMidX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
-            mPinchMidY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
-            return;
-          }
-          if (e.touches.length !== 1) return;
-          if (zoomScale > 1.01) {
-            mPanning = true;
-            mPanMoved = false;
-            mPanStartX = e.touches[0].clientX;
-            mPanStartY = e.touches[0].clientY;
-            mOrigPanX = panX;
-            mOrigPanY = panY;
+          if (zoomScale > 1.01 || e.touches.length !== 1) {
+            if (tracking) resetMobileDrag();
             return;
           }
           startX = e.touches[0].clientX;
@@ -2446,29 +2711,8 @@
         }, { passive: true });
 
         mobileStage.addEventListener("touchmove", function (e) {
-          if (mPinching && e.touches.length === 2) {
-            var dist = Math.max(20, Math.hypot(
-              e.touches[1].clientX - e.touches[0].clientX,
-              e.touches[1].clientY - e.touches[0].clientY
-            ));
-            var midX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
-            var midY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
-            panX += (midX - mPinchMidX);
-            panY += (midY - mPinchMidY);
-            mPinchMidX = midX;
-            mPinchMidY = midY;
-            zoomToPoint(mPinchStartScale * (dist / mPinchStartDist), midX, midY, false, false, false);
-            return;
-          }
-          if (mPanning && e.touches.length === 1) {
-            var pdx = e.touches[0].clientX - mPanStartX;
-            var pdy = e.touches[0].clientY - mPanStartY;
-            if (!mPanMoved && Math.hypot(pdx, pdy) > 5) mPanMoved = true;
-            if (mPanMoved) {
-              panX = mOrigPanX + pdx;
-              panY = mOrigPanY + pdy;
-              applyZoomTransform(false, false);
-            }
+          if (activePinch || zoomScale > 1.01) {
+            if (tracking) resetMobileDrag();
             return;
           }
           if (!tracking) return;
@@ -2480,61 +2724,25 @@
             if (Math.abs(dx) > 8) { lockedHorizontal = true; }
           }
           if (lockedHorizontal) {
+            if (e.cancelable) e.preventDefault();
             deltaX = dx;
             applyMobileDrag(dx);
           }
-        }, { passive: true });
+        }, { passive: false });
 
         mobileStage.addEventListener("touchend", function (e) {
-          if (mPinching) {
-            if (e.touches.length < 2) {
-              mPinching = false;
-              if (zoomScale < 1.06) resetZoom(true, false);
-              else applyZoomTransform(false, true);
-            }
-            return;
-          }
-          if (mPanning) {
-            mPanning = false;
-            if (!mPanMoved && e.changedTouches && e.changedTouches.length === 1) {
-              var tx = e.changedTouches[0].clientX;
-              var ty = e.changedTouches[0].clientY;
-              var nowZ = Date.now();
-              if (nowZ - lastTapTime < 300 && Math.hypot(tx - lastTapX, ty - lastTapY) < 30) {
-                lastTapTime = 0;
-                resetZoom(true, true);
-              } else {
-                lastTapTime = nowZ; lastTapX = tx; lastTapY = ty;
-              }
-            }
-            return;
-          }
+          if (activePinch || zoomScale > 1.01) return;
           var cx = (e.changedTouches && e.changedTouches.length === 1) ? e.changedTouches[0].clientX : undefined;
           var cy = (e.changedTouches && e.changedTouches.length === 1) ? e.changedTouches[0].clientY : undefined;
           finishMobileGesture(cx, cy);
         }, { passive: true });
 
-        mobileStage.addEventListener("touchcancel", function () {
-          mPinching = false; mPanning = false; resetMobileDrag();
-        }, { passive: true });
-        window.addEventListener("blur", function () {
-          mPinching = false; mPanning = false; resetMobileDrag();
-        });
+        mobileStage.addEventListener("touchcancel", resetMobileDrag, { passive: true });
+        window.addEventListener("blur", resetMobileDrag);
 
-        // Mouse drag, pan & double-click support on narrow desktop / responsive mode
+        // Mouse drag & click flip at 1x on narrow desktop / responsive mode
         mobileStage.addEventListener("pointerdown", function (e) {
-          if (e.pointerType !== "mouse" || e.button !== 0) return;
-          if (zoomScale > 1.01) {
-            mPanning = true;
-            mPanMoved = false;
-            mPanStartX = e.clientX;
-            mPanStartY = e.clientY;
-            mOrigPanX = panX;
-            mOrigPanY = panY;
-            if (roomEl) roomEl.classList.add("is-panning");
-            mobileStage.setPointerCapture(e.pointerId);
-            return;
-          }
+          if (e.pointerType !== "mouse" || e.button !== 0 || zoomScale > 1.01) return;
           startX = e.clientX;
           startY = e.clientY;
           startTime = Date.now();
@@ -2546,19 +2754,7 @@
         });
 
         mobileStage.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse") return;
-          if (mPanning) {
-            var pdx = e.clientX - mPanStartX;
-            var pdy = e.clientY - mPanStartY;
-            if (!mPanMoved && Math.hypot(pdx, pdy) > 4) mPanMoved = true;
-            if (mPanMoved) {
-              panX = mOrigPanX + pdx;
-              panY = mOrigPanY + pdy;
-              applyZoomTransform(false, false);
-            }
-            return;
-          }
-          if (!tracking) return;
+          if (e.pointerType !== "mouse" || !tracking || zoomScale > 1.01) return;
           var dx = e.clientX - startX;
           if (!lockedHorizontal && Math.abs(dx) > 6) lockedHorizontal = true;
           if (lockedHorizontal) {
@@ -2568,26 +2764,13 @@
         });
 
         mobileStage.addEventListener("pointerup", function (e) {
-          if (e.pointerType !== "mouse") return;
-          if (mPanning) {
-            mPanning = false;
-            if (roomEl) roomEl.classList.remove("is-panning");
-            return;
-          }
+          if (e.pointerType !== "mouse" || zoomScale > 1.01) return;
           finishMobileGesture(e.clientX, e.clientY);
         });
 
         mobileStage.addEventListener("pointercancel", function (e) {
           if (e.pointerType !== "mouse") return;
-          mPanning = false;
-          if (roomEl) roomEl.classList.remove("is-panning");
           resetMobileDrag();
-        });
-
-        mobileStage.addEventListener("dblclick", function (e) {
-          e.preventDefault();
-          if (zoomScale > 1.01) resetZoom(true, true);
-          else zoomToPoint(TARGET_ZOOM, e.clientX, e.clientY, true, true, true);
         });
       }
 
@@ -2741,6 +2924,7 @@
         });
       }
       window.addEventListener("resize", function () {
+        measureBaseBookInWrap();
         if (zoomScale > 1.01) applyZoomTransform(false, false);
       });
 
