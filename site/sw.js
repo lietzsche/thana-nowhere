@@ -1,4 +1,4 @@
-const CACHE_VERSION = "out-exhibition-v3";
+const CACHE_VERSION = "out-exhibition-v4";
 const CORE_SHELL = [
   "./",
   "./index.html",

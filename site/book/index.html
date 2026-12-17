@@ -294,7 +294,7 @@
       height: var(--page-h);
       perspective: 2400px;
       transform: translateX(-25%);
-      transition: transform 520ms cubic-bezier(0.32, 0.04, 0.18, 1);
+      transition: transform 880ms cubic-bezier(0.645, 0.045, 0.355, 1);
     }
 
     .book-3d[data-align="right-only"] { transform: translateX(-25%); }
@@ -302,6 +302,8 @@
     .book-3d[data-align="left-only"] { transform: translateX(25%); }
 
     .leaf {
+      --d-dur: 880ms;
+      --d-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
       position: absolute;
       top: 0;
       left: 50%;
@@ -310,7 +312,7 @@
       transform-origin: left center;
       transform-style: preserve-3d;
       transform: rotateY(0deg);
-      transition: transform 520ms cubic-bezier(0.32, 0.04, 0.18, 1);
+      transition: transform var(--d-dur) var(--d-ease);
     }
 
     .leaf.is-flipped { transform: rotateY(-180deg); }
@@ -422,18 +424,21 @@
     }
 
     .m-leaf {
+      --turn-dur: 960ms;
+      --turn-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --back-delay: 640ms;
       position: absolute;
       inset: 0;
       transform-origin: left center;
       transform-style: preserve-3d;
       transform: rotateY(0deg);
       cursor: pointer;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform var(--turn-dur) var(--turn-ease);
       will-change: transform;
     }
 
     .m-leaf.is-flipped {
-      transform: rotateY(-162deg);
+      transform: rotateY(-174deg);
       pointer-events: none;
     }
 
@@ -448,36 +453,41 @@
       -webkit-backface-visibility: hidden;
       overflow: hidden;
       background-color: #181717;
-      transition: opacity 380ms ease-out, box-shadow 380ms ease-out;
-    }
-
-    .m-leaf.is-turning .m-leaf-front {
-      box-shadow: -14px 10px 24px rgba(0, 0, 0, 0.46);
-    }
-
-    .m-leaf.is-flipped .m-leaf-front,
-    .m-leaf.is-flipped .m-leaf-back {
-      opacity: 0;
-    }
-
-    .m-leaf.is-dragging .m-leaf-face {
-      transition: none !important;
     }
 
     .m-leaf-front {
       transform: rotateY(0deg);
+      transition: box-shadow 420ms ease-out;
+    }
+
+    .m-leaf.is-turning .m-leaf-front {
+      box-shadow: -16px 10px 28px rgba(0, 0, 0, 0.48);
     }
 
     .m-leaf-back {
       transform: rotateY(180deg);
+      opacity: 1;
+      transition: opacity 220ms ease-out 0ms;
       background:
-        linear-gradient(to left, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.08) 14%, rgba(255, 255, 255, 0.05) 62%, rgba(0, 0, 0, 0.18) 100%),
+        linear-gradient(to left, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.09) 15%, rgba(255, 255, 255, 0.05) 62%, rgba(0, 0, 0, 0.2) 100%),
         #cfc9c0;
+    }
+
+    /* Never fade .m-leaf-front (backface-visibility handles exact -96.5deg handoff);
+       only fade .m-leaf-back at the very end of the turn as it tucks into the left gutter */
+    .m-leaf.is-flipped .m-leaf-back {
+      opacity: 0;
+      transition: opacity 280ms ease-out var(--back-delay);
+    }
+
+    .m-leaf.is-dragging .m-leaf-front,
+    .m-leaf.is-dragging .m-leaf-back {
+      transition: none !important;
     }
 
     .m-leaf[data-cover="true"] .m-leaf-back {
       background:
-        linear-gradient(to left, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 14%, rgba(255, 255, 255, 0.06) 62%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(to left, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.11) 15%, rgba(255, 255, 255, 0.06) 62%, rgba(0, 0, 0, 0.24) 100%),
         #b62b24;
     }
 
@@ -510,27 +520,30 @@
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 380ms ease-out;
+      transition: opacity 440ms ease-in-out;
       background: linear-gradient(
         102deg,
-        rgba(0, 0, 0, 0.22) 0%,
+        rgba(0, 0, 0, 0.24) 0%,
         transparent 30%,
-        rgba(255, 255, 255, 0.15) 70%,
-        rgba(0, 0, 0, 0.28) 100%
+        rgba(255, 255, 255, 0.16) 70%,
+        rgba(0, 0, 0, 0.3) 100%
       );
     }
 
     .m-under-shade {
+      --shade-dur: 960ms;
+      --shade-ease: cubic-bezier(0.645, 0.045, 0.355, 1);
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity var(--shade-dur) var(--shade-ease);
       background: linear-gradient(
         90deg,
-        rgba(0, 0, 0, 0.68) 0%,
-        rgba(0, 0, 0, 0.42) 40%,
-        rgba(0, 0, 0, 0.2) 100%
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.45) 36%,
+        rgba(0, 0, 0, 0.16) 78%,
+        rgba(0, 0, 0, 0.04) 100%
       );
     }
 
@@ -857,16 +870,20 @@
         });
       }
 
-      function renderDesktop(movingLeafIdx) {
+      function renderDesktop(movingLeafIdx, customDurMs, customEase) {
         if (!book3d) return;
         var hasLeft = spreadIndex > 0;
         var hasRight = (2 * spreadIndex) < totalPages;
         var align = (!hasLeft && hasRight) ? "right-only" : (hasLeft && !hasRight) ? "left-only" : "spread";
         book3d.setAttribute("data-align", align);
 
+        var durStr = (customDurMs || 880) + "ms";
+        var easeStr = customEase || "cubic-bezier(0.645, 0.045, 0.355, 1)";
         if (zTimer) { window.clearTimeout(zTimer); zTimer = null; }
         leaves.forEach(function (leaf, idx) {
           leaf.classList.remove("is-dragging");
+          leaf.style.setProperty("--d-dur", durStr);
+          leaf.style.setProperty("--d-ease", easeStr);
           leaf.style.transform = "";
           var flipped = idx < spreadIndex;
           leaf.classList.toggle("is-flipped", flipped);
@@ -875,7 +892,7 @@
           if (idx === movingLeafIdx) leaf.style.zIndex = "10";
           else leaf.style.zIndex = flipped ? String(idx + 1) : String(leaves.length - idx);
         });
-        if (typeof movingLeafIdx === "number") zTimer = window.setTimeout(applyRestingZ, 540);
+        if (typeof movingLeafIdx === "number") zTimer = window.setTimeout(applyRestingZ, (customDurMs || 880) + 30);
       }
 
       function ensureMobileImage(idx) {
@@ -888,11 +905,17 @@
         }
       }
 
-      function renderMobile(movingIdx) {
+      var glossTimer = null;
+      function renderMobile(movingIdx, opts) {
         if (!mBook3d) return;
+        var durMs = (opts && opts.durMs) ? opts.durMs : 960;
+        var easeStr = (opts && opts.ease) ? opts.ease : "cubic-bezier(0.645, 0.045, 0.355, 1)";
+        var backDelayMs = (opts && typeof opts.backDelayMs === "number") ? opts.backDelayMs : Math.round(durMs * 0.66);
+
         var remaining = Math.max(0, totalPages - 1 - mobileIndex);
         mBook3d.setAttribute("data-remaining", String(remaining));
         if (turnTimer) { window.clearTimeout(turnTimer); turnTimer = null; }
+        if (glossTimer) { window.clearTimeout(glossTimer); glossTimer = null; }
 
         for (var preloadIdx = Math.max(0, mobileIndex - 1); preloadIdx <= Math.min(totalPages - 1, mobileIndex + 2); preloadIdx++) {
           ensureMobileImage(preloadIdx);
@@ -901,15 +924,27 @@
         mLeaves.forEach(function (item, idx) {
           var el = item.el;
           el.classList.remove("is-dragging");
+          el.style.setProperty("--turn-dur", durMs + "ms");
+          el.style.setProperty("--turn-ease", easeStr);
+          el.style.setProperty("--back-delay", backDelayMs + "ms");
+          item.shade.style.setProperty("--shade-dur", durMs + "ms");
+          item.shade.style.setProperty("--shade-ease", easeStr);
+
           el.style.transform = "";
           item.front.style.opacity = "";
           item.back.style.opacity = "";
-          item.gloss.style.opacity = "0";
 
           var isFlipped = idx < mobileIndex;
           el.classList.toggle("is-flipped", isFlipped);
           el.classList.toggle("is-turning", idx === movingIdx);
           el.inert = (idx !== mobileIndex);
+
+          // Dynamic 3D paper-bend shading pulse on button/tap turns too
+          if (idx === movingIdx && !(opts && opts.fromDrag)) {
+            item.gloss.style.opacity = "0.72";
+          } else {
+            item.gloss.style.opacity = "0";
+          }
 
           // Flipped leaves (i < mobileIndex) always sit above unflipped leaves (j >= mobileIndex)
           el.style.zIndex = isFlipped ? String(totalPages + idx + 1) : String(totalPages - idx);
@@ -919,17 +954,23 @@
           el.style.visibility = near ? "visible" : "hidden";
 
           // Page directly underneath active page rests in shadow until revealed
-          item.shade.style.opacity = (idx === mobileIndex + 1) ? "0.55" : "0";
+          item.shade.style.opacity = (idx === mobileIndex + 1) ? "0.58" : "0";
         });
 
         if (typeof movingIdx === "number") {
+          if (!(opts && opts.fromDrag) && mLeaves[movingIdx]) {
+            var gItem = mLeaves[movingIdx];
+            glossTimer = window.setTimeout(function () {
+              gItem.gloss.style.opacity = "0";
+            }, Math.round(durMs * 0.48));
+          }
           turnTimer = window.setTimeout(function () {
             mLeaves.forEach(function (item, idx) {
               item.el.classList.remove("is-turning");
               var near = (idx >= mobileIndex - 1 && idx <= mobileIndex + 1);
               item.el.style.visibility = near ? "visible" : "hidden";
             });
-          }, 540);
+          }, durMs + 40);
         }
       }
 
@@ -1043,50 +1084,67 @@
           if (!dsTrack) return;
           dsTrack = false;
           if (dsLock) {
-            suppressClickUntil = Date.now() + 340;
+            suppressClickUntil = Date.now() + 360;
             var pw = Math.max(160, (book3d.clientWidth || 400) * 0.5);
+            var p = Math.min(1, Math.max(0, Math.abs(dsDx) / pw));
             var vel = Math.abs(dsDx) / Math.max(1, Date.now() - dsT);
-            var commit = Math.abs(dsDx) > pw * 0.24 || (vel > 0.32 && Math.abs(dsDx) > 22);
-            if (commit && dsDir === 1) goNext();
-            else if (commit && dsDir === -1) goPrev();
-            else renderDesktop(dsLeaf ? leaves.indexOf(dsLeaf) : undefined);
+            var commit = p >= 0.28 || (vel >= 0.45 && Math.abs(dsDx) >= 40);
+            var rem = commit ? (1 - p) : p;
+            var dDur = Math.round(Math.max(420, Math.min(860, 380 + rem * 520 - Math.min(180, vel * 160))));
+            var dEase = "cubic-bezier(0.22, 0.61, 0.36, 1)";
+            if (commit && dsDir === 1 && spreadIndex < maxSpread) {
+              var mNext = spreadIndex;
+              spreadIndex += 1;
+              mobileIndex = spreadToMobile(spreadIndex);
+              renderDesktop(mNext, dDur, dEase); renderMobile(); updateControls();
+            } else if (commit && dsDir === -1 && spreadIndex > 0) {
+              spreadIndex -= 1;
+              var mPrev = spreadIndex;
+              mobileIndex = spreadToMobile(spreadIndex);
+              renderDesktop(mPrev, dDur, dEase); renderMobile(); updateControls();
+            } else {
+              renderDesktop(dsLeaf ? leaves.indexOf(dsLeaf) : undefined, Math.min(520, dDur), dEase);
+            }
             dsLock = false; dsLeaf = null; dsDir = 0;
           }
         }, { passive: true });
         desktopStage.addEventListener("touchcancel", resetDesktopDrag, { passive: true });
       }
 
-      // Mobile Single-Page 1:1 Finger & Mouse Drag 3D Page Turn
+      // Mobile Single-Page 1:1 Finger & Mouse Drag 3D Page Turn (StPageFlip / Codrops BookBlock tuned)
       if (mobileStage && mBook3d) {
-        var startX = 0, startY = 0, startTime = 0, deltaX = 0;
+        var startX = 0, startY = 0, startTime = 0, deltaX = 0, lastProgress = 0;
         var tracking = false, lockedHorizontal = false, dragDir = 0;
 
         function applyMobileDrag(dx) {
           var bw = Math.max(180, mBook3d.clientWidth || 300);
+          var dragSpan = bw * 1.06;
           if (dx < 0) {
             if (mobileIndex < totalPages - 1) {
               dragDir = 1;
               var cur = mLeaves[mobileIndex];
               var nxt = mLeaves[mobileIndex + 1];
-              var p = Math.min(1, Math.max(0, -dx / (bw * 0.84)));
-              var ang = -p * 162;
-              var backOp = ang < -96 ? Math.max(0, 1 - ((-ang - 96) / 66)) : 1;
+              var p = Math.min(1, Math.max(0, -dx / dragSpan));
+              lastProgress = p;
+              var ang = -p * 174;
+              var backOp = ang < -118 ? Math.max(0, 1 - ((-ang - 118) / 56)) : 1;
               cur.el.style.visibility = "visible";
               cur.el.classList.add("is-dragging", "is-turning");
               cur.el.style.transform = "rotateY(" + ang.toFixed(2) + "deg)";
               cur.front.style.opacity = "1";
               cur.back.style.opacity = backOp.toFixed(3);
-              cur.gloss.style.opacity = (Math.sin(Math.min(1, p * 1.4) * Math.PI) * 0.85).toFixed(3);
+              cur.gloss.style.opacity = (Math.sin(p * Math.PI) * 0.85).toFixed(3);
               if (nxt) {
                 nxt.el.style.visibility = "visible";
                 nxt.el.classList.add("is-dragging");
-                nxt.shade.style.opacity = ((1 - p) * 0.55).toFixed(3);
+                nxt.shade.style.opacity = ((1 - p) * 0.58).toFixed(3);
               }
             } else {
               // Rubber-band resistance at back cover
               dragDir = 0;
+              lastProgress = 0;
               var last = mLeaves[mobileIndex];
-              var rAng = -Math.min(20, -dx * 0.085);
+              var rAng = -Math.min(18, -dx * 0.075);
               last.el.classList.add("is-dragging", "is-turning");
               last.el.style.transform = "rotateY(" + rAng.toFixed(2) + "deg)";
             }
@@ -1095,24 +1153,26 @@
               dragDir = -1;
               var prev = mLeaves[mobileIndex - 1];
               var base = mLeaves[mobileIndex];
-              var pBack = Math.min(1, Math.max(0, dx / (bw * 0.84)));
-              var angBack = -162 + pBack * 162;
-              var prevBackOp = angBack < -96 ? Math.max(0, 1 - ((-angBack - 96) / 66)) : 1;
+              var pBack = Math.min(1, Math.max(0, dx / dragSpan));
+              lastProgress = pBack;
+              var angBack = -174 + pBack * 174;
+              var prevBackOp = angBack < -118 ? Math.max(0, 1 - ((-angBack - 118) / 56)) : 1;
               prev.el.style.visibility = "visible";
               prev.el.classList.add("is-dragging", "is-turning");
               prev.el.style.transform = "rotateY(" + angBack.toFixed(2) + "deg)";
               prev.front.style.opacity = "1";
               prev.back.style.opacity = prevBackOp.toFixed(3);
-              prev.gloss.style.opacity = (Math.sin(Math.min(1, (1 - pBack) * 1.4) * Math.PI) * 0.85).toFixed(3);
+              prev.gloss.style.opacity = (Math.sin((1 - pBack) * Math.PI) * 0.85).toFixed(3);
               if (base) {
                 base.el.classList.add("is-dragging");
-                base.shade.style.opacity = (pBack * 0.55).toFixed(3);
+                base.shade.style.opacity = (pBack * 0.58).toFixed(3);
               }
             } else {
               // Subtle rubber-band resistance at front cover
               dragDir = 0;
+              lastProgress = 0;
               var first = mLeaves[0];
-              var fAng = -Math.min(12, dx * 0.05);
+              var fAng = -Math.min(10, dx * 0.045);
               first.el.classList.add("is-dragging");
               first.el.style.transform = "rotateY(" + fAng.toFixed(2) + "deg)";
             }
@@ -1133,32 +1193,51 @@
           var velocity = Math.abs(deltaX) / elapsed;
 
           if (lockedHorizontal) {
-            suppressClickUntil = Date.now() + 340;
+            suppressClickUntil = Date.now() + 360;
             lockedHorizontal = false;
             clearAllDragClasses();
-            var passed = Math.abs(deltaX) > bw * 0.22 || (velocity > 0.32 && Math.abs(deltaX) > 20);
+            var passed = lastProgress >= 0.28 || (velocity >= 0.45 && Math.abs(deltaX) >= 40);
+            var releaseEase = "cubic-bezier(0.22, 0.61, 0.36, 1)";
             if (passed && dragDir === 1 && mobileIndex < totalPages - 1) {
+              var remF = Math.max(0.1, 1 - lastProgress);
+              var durF = Math.round(Math.max(440, Math.min(920, 420 + remF * 540 - Math.min(180, velocity * 160))));
+              var bDelay = lastProgress < 0.65 ? Math.round(durF * 0.58) : 0;
               var mvNext = mobileIndex;
               mobileIndex += 1;
               spreadIndex = mobileToSpread(mobileIndex);
-              renderMobile(mvNext); renderDesktop(); updateControls();
+              renderMobile(mvNext, { durMs: durF, ease: releaseEase, backDelayMs: bDelay, fromDrag: true });
+              renderDesktop();
+              updateControls();
             } else if (passed && dragDir === -1 && mobileIndex > 0) {
+              var remB = Math.max(0.1, 1 - lastProgress);
+              var durB = Math.round(Math.max(440, Math.min(920, 420 + remB * 540 - Math.min(180, velocity * 160))));
               mobileIndex -= 1;
               var mvPrev = mobileIndex;
               spreadIndex = mobileToSpread(mobileIndex);
-              renderMobile(mvPrev); renderDesktop(); updateControls();
+              renderMobile(mvPrev, { durMs: durB, ease: releaseEase, backDelayMs: 0, fromDrag: true });
+              renderDesktop();
+              updateControls();
             } else {
+              var snapDur = Math.round(Math.max(340, Math.min(580, 300 + lastProgress * 620)));
               var snapIdx = dragDir === -1 ? (mobileIndex - 1) : mobileIndex;
-              renderMobile(snapIdx);
+              renderMobile(snapIdx, { durMs: snapDur, ease: releaseEase, backDelayMs: 0, fromDrag: true });
             }
             dragDir = 0;
+            lastProgress = 0;
           } else if (typeof clientX === "number") {
             var rect = mBook3d.getBoundingClientRect();
             if (rect.width > 0 && clientX >= rect.left - 16 && clientX <= rect.right + 16) {
               var ratio = (clientX - rect.left) / rect.width;
-              suppressClickUntil = Date.now() + 300;
-              if (ratio > 0.34) goNext();
-              else goPrev();
+              // Outer margin tap zones on text pages prevent accidental mid-reading flips
+              var nextZone = (mobileIndex === 0) ? 0.36 : 0.74;
+              var prevZone = (mobileIndex === totalPages - 1) ? 0.64 : 0.26;
+              if (ratio >= nextZone) {
+                suppressClickUntil = Date.now() + 340;
+                goNext();
+              } else if (ratio <= prevZone) {
+                suppressClickUntil = Date.now() + 340;
+                goPrev();
+              }
             }
           }
         }
@@ -1263,10 +1342,14 @@
         var cover = mLeaves[0];
         var p2 = mLeaves[1];
         cover.el.classList.add("is-dragging", "is-turning");
+        cover.el.style.setProperty("--turn-dur", "920ms");
+        cover.el.style.setProperty("--turn-ease", "cubic-bezier(0.22, 0.61, 0.36, 1)");
         cover.el.style.transform = "rotateY(-22deg)";
         cover.gloss.style.opacity = "0.55";
         p2.el.style.visibility = "visible";
         p2.el.classList.add("is-dragging");
+        p2.shade.style.setProperty("--shade-dur", "920ms");
+        p2.shade.style.setProperty("--shade-ease", "cubic-bezier(0.22, 0.61, 0.36, 1)");
         p2.shade.style.opacity = "0.35";
         window.requestAnimationFrame(function () {
           window.requestAnimationFrame(function () {
@@ -1274,10 +1357,10 @@
             p2.el.classList.remove("is-dragging");
             cover.el.style.transform = "";
             cover.gloss.style.opacity = "0";
-            p2.shade.style.opacity = "0.55";
+            p2.shade.style.opacity = "0.58";
             window.setTimeout(function () {
               cover.el.classList.remove("is-turning");
-            }, 560);
+            }, 950);
           });
         });
       }

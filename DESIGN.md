@@ -28,6 +28,7 @@
 ## 4. 반응형·모바일 네이티브·접근성 기준
 
 - **뷰포트 전 구간 무결성**: `320×568` 초소형 세로 화면과 `844×390` 모바일 가로 화면부터 `1920×1080` 데스크톱까지 수평 오버플로나 행 겹침 없이 대응 (`/price/` 슬라이드는 저해상도·가로 모드에서 내부 수직 스크롤 자동 전환, `390px` 이상 스마트폰에서는 상단 5개 전시 탭 무스크롤 전체 노출 및 `320px`에서는 현재 탭 자동 중앙 정렬·마스크 페이드 적용)
-- **터치 & 제스처**: `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation`, 버튼 프레스 피드백 `:active { transform: scale(0.96) }`, 속도 감지형 플릭 스와이프(`> 0.35 px/ms`) + 끝단 러버밴딩 저항(`0.25`) + `touchcancel`/`blur` 복구 지원
+- **터치 & 제스처**: `-webkit-tap-highlight-color: transparent`, `touch-action: manipulation`, 버튼 프레스 피드백 `:active { transform: scale(0.96) }`, 속도 감지형 플릭 스와이프 + 끝단 러버밴딩 저항 + `touchcancel`/`blur` 복구 지원
+- **3D 큐레이팅북 물성 모션 (`/book/`)**: 웹 플립북 표준(`StPageFlip`·`Turn.js`·`Codrops BookBlock` `880–1000ms`)에 맞춰 버튼·외곽 여백 탭 넘김은 지류 관성이 느껴지는 `960ms`(`880ms` 양면 스프레드) `cubic-bezier(0.645, 0.045, 0.355, 1)` 곡선과 불투명 앞면 유지(`backface-visibility: hidden` 기하 교차)를 적용하고, 손가락 드래그 해제 시에는 남은 각도와 스와이프 속도에 비례한 `440–920ms` `cubic-bezier(0.22, 0.61, 0.36, 1)` 감속 안착을 적용
 - **포인터·모션 분기**: 호버 스타일은 `@media (hover: hover) and (pointer: fine)`으로 격리해 터치 기기 스티키 호버를 방지하고, 페이지 전환 `@view-transition { navigation: auto; }` 및 모션은 `@media (prefers-reduced-motion: reduce)`을 준수
 - **키보드·스크린리더 접근성**: 모든 인터랙티브 타깃 WCAG 2.2 SC 2.5.8(`>= 24×24px`, 주요 컨트롤 `36–44px`) 충족, 비활성 슬라이드·리프 `inert` 처리로 화면 밖 포커스 누수 차단, 네이티브 `<dialog>`(`showModal()`) 닫힘 시 트리거 포커스 복원 및 `aria-live="polite"` 상태 알림 제공
