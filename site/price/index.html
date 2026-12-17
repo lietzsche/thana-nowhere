@@ -10,6 +10,8 @@
   <meta name="description" content="THANA 개인 사진전 《OUT》 12점 출품작 가격표(Price List). 아카이벌 피그먼트 프린트 규격·에디션 안내 및 A4 PDF 다운로드." />
   <link rel="canonical" href="https://lietzsche.github.io/something/price/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="THANA : SOLO PROJECT 《OUT》" />
   <meta property="og:url" content="https://lietzsche.github.io/something/price/" />
   <meta property="og:title" content="THANA : SOLO PROJECT 《OUT》 — Price List" />
   <meta property="og:description" content="출품작 12점 규격·가격 리스트 및 A4 PDF 원본" />
@@ -18,10 +20,225 @@
   <meta name="twitter:title" content="THANA : SOLO PROJECT 《OUT》 — Price List" />
   <meta name="twitter:image" content="https://lietzsche.github.io/something/assets/out-main.jpg" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../manifest.webmanifest" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": ["/something/*"] },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition {
+        navigation: auto;
+      }
+    }
+
+    html {
+      color-scheme: dark;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: #383532 transparent;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100px;
+      left: 0.75rem;
+      z-index: 200;
+      min-height: 44px;
+      padding: 0 1rem;
+      display: inline-flex;
+      align-items: center;
+      background: #981e34;
+      color: #ffffff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #ff758a;
+    }
+
+    .skip-link:focus {
+      top: max(0.75rem, env(safe-area-inset-top));
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .site-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: max(0.5rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) 0.5rem max(0.75rem, env(safe-area-inset-left));
+      background: rgba(14, 14, 14, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid #242220;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .topbar-icon-btn,
+    .topbar-action-btn {
+      height: 40px;
+      min-width: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #d4cec7;
+      text-decoration: none;
+      background: #151413;
+      border: 1px solid #33302e;
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out, transform 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .topbar-icon-btn {
+      width: 40px;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .topbar-action-btn {
+      padding: 0 0.8rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      white-space: nowrap;
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .topbar-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (max-width: 560px) {
+      .site-topbar {
+        padding-right: max(0.45rem, env(safe-area-inset-right));
+        padding-left: max(0.45rem, env(safe-area-inset-left));
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        gap: 0.3rem;
+      }
+      .topbar-icon-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 1.05rem;
+      }
+      .topbar-action-btn {
+        height: 36px;
+        min-width: 36px;
+        padding: 0 0.52rem;
+        font-size: 0.725rem;
+        letter-spacing: 0.05em;
+      }
+      .topbar-nav {
+        gap: 0.125rem;
+      }
+      .topbar-nav.is-overflow-right:not(.is-overflow-left) {
+        -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+        mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+      }
+      .topbar-nav.is-overflow-left:not(.is-overflow-right) {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px);
+        mask-image: linear-gradient(90deg, transparent, #000 18px);
+      }
+      .topbar-nav.is-overflow-left.is-overflow-right {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+      }
+    }
+
+    .topbar-link {
+      flex-shrink: 0;
+      height: 36px;
+      padding: 0 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #a8a29c;
+      text-decoration: none;
+      border: 1px solid transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      white-space: nowrap;
+      transition: color 140ms ease-out, border-color 140ms ease-out, background-color 140ms ease-out, transform 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (max-width: 560px) {
+      .topbar-link {
+        height: 34px;
+        padding: 0 0.42rem;
+        font-size: 0.735rem;
+        letter-spacing: 0;
+      }
+    }
+
+    .topbar-link[aria-current="page"] {
+      color: #f5f2ec;
+      background: #1d1b1a;
+      border-color: #46423e;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .topbar-icon-btn:hover,
+      .topbar-action-btn:hover {
+        color: #ffffff;
+        border-color: #8c857e;
+        background: #1f1d1c;
+      }
+      .topbar-link:hover:not([aria-current="page"]) {
+        color: #edeae4;
+        background: #171615;
+      }
+    }
+
+    .topbar-icon-btn:active,
+    .topbar-action-btn:active,
+    .topbar-link:active {
+      transform: scale(0.96);
+    }
+
 
     html, body {
       margin: 0;
@@ -34,6 +251,12 @@
       font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid #e4586e;
+      outline-offset: 3px;
     }
 
     .room {
@@ -41,56 +264,12 @@
       width: 100%;
       height: 100vh;
       height: 100dvh;
+      padding-top: calc(3.35rem + env(safe-area-inset-top, 0px));
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-    }
-
-    .top-btn {
-      position: fixed;
-      top: max(0.75rem, env(safe-area-inset-top));
-      z-index: 50;
-      height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #c7c1ba;
-      text-decoration: none;
-      background: rgba(14, 14, 14, 0.88);
-      border: 1px solid #33302e;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
-    }
-
-    .back-link {
-      left: max(0.75rem, env(safe-area-inset-left));
-      width: 44px;
-      font-size: 1.25rem;
-      line-height: 1;
-    }
-
-    .pdf-link {
-      right: max(0.75rem, env(safe-area-inset-right));
-      padding: 0 0.95rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-    }
-
-    @media (hover: hover) {
-      .top-btn:hover {
-        color: #ffffff;
-        border-color: #8c857e;
-        background: #1a1918;
-      }
-    }
-
-    :focus-visible {
-      outline: 2px solid #e4586e;
-      outline-offset: 3px;
     }
 
     .slider-viewport {
@@ -107,7 +286,7 @@
       width: 100%;
       height: 100%;
       transform: translate3d(0%, 0, 0);
-      transition: transform 340ms cubic-bezier(0.25, 0.9, 0.3, 1);
+      transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
       will-change: transform;
     }
 
@@ -117,23 +296,34 @@
       flex: 0 0 100%;
       width: 100%;
       height: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #383532 transparent;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3.85rem 1.25rem 0.4rem;
+      flex-direction: column;
+      padding: 0.65rem 1.25rem 0.5rem;
     }
 
     .sheet {
       width: min(100%, 49rem);
-      height: 100%;
-      max-height: 54rem;
+      margin: auto;
       background-color: #eae7e1;
       color: #121110;
       box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6);
-      padding: clamp(1.1rem, 2.6vh, 2.15rem) clamp(1.1rem, 3.5vw, 2.7rem);
+      padding: clamp(1rem, 2.3vh, 2rem) clamp(1rem, 3.4vw, 2.6rem);
       display: flex;
       flex-direction: column;
-      min-height: 0;
+    }
+
+    @media (min-width: 721px) and (min-height: 760px) {
+      .sheet {
+        min-height: min(100%, 48rem);
+      }
+      .work-list {
+        flex: 1;
+        justify-content: space-between;
+      }
     }
 
     .sheet :focus-visible {
@@ -144,18 +334,35 @@
     .sheet-header {
       flex-shrink: 0;
       display: flex;
-      align-items: flex-end;
+      align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
-      padding-bottom: clamp(0.5rem, 1.2vh, 0.85rem);
+      padding-bottom: 0.65rem;
       border-bottom: 1.5px solid #141312;
-      margin-bottom: clamp(0.3rem, 0.75vh, 0.55rem);
+      margin-bottom: 0.35rem;
     }
 
     .header-brand {
       display: flex;
       align-items: baseline;
       gap: 0.75rem;
+    }
+
+    .exhibition-title {
+      margin: 0;
+      font-size: clamp(1.45rem, 2.8vh, 1.9rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #121110;
+    }
+
+    .artist-name {
+      font-size: clamp(0.95rem, 1.8vh, 1.12rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.08em;
+      color: #121110;
     }
 
     .doc-role {
@@ -165,34 +372,17 @@
       color: #4a4642;
     }
 
-    .exhibition-title {
-      margin: 0;
-      font-size: clamp(1.45rem, 3vh, 1.95rem);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.01em;
-      color: #121110;
-    }
-
-    .artist-name {
-      font-size: clamp(0.95rem, 1.9vh, 1.15rem);
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: 0.08em;
-      color: #121110;
-    }
-
     .table-head {
       flex-shrink: 0;
       display: grid;
-      grid-template-columns: 2.3rem 9.25rem minmax(0, 1fr) 9.5rem 7.25rem;
+      grid-template-columns: 2.3rem 8.75rem minmax(0, 1fr) 9.5rem 7rem;
       align-items: center;
       column-gap: 1rem;
-      padding: 0.35rem 0 0.5rem;
+      padding: 0.35rem 0 0.45rem;
       border-bottom: 1px solid #2b2927;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: #4a4642;
     }
 
@@ -203,20 +393,17 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-rows: repeat(4, minmax(0, 1fr));
+      display: flex;
+      flex-direction: column;
     }
 
     .work-row {
       display: grid;
-      grid-template-columns: 2.3rem 9.25rem minmax(0, 1fr) 9.5rem 7.25rem;
+      grid-template-columns: 2.3rem 8.75rem minmax(0, 1fr) 9.5rem 7rem;
       align-items: center;
       column-gap: 1rem;
-      padding: clamp(0.3rem, 0.8vh, 0.65rem) 0;
+      padding: 0.55rem 0;
       border-bottom: 1px solid #ccc7bf;
-      min-height: 0;
       font-variant-numeric: tabular-nums;
     }
 
@@ -235,7 +422,7 @@
       padding: 0;
       margin: 0;
       width: 100%;
-      height: 100%;
+      height: clamp(3.75rem, 9.2vh, 5.5rem);
       min-height: 44px;
       display: flex;
       align-items: center;
@@ -243,6 +430,7 @@
       cursor: zoom-in;
       overflow: hidden;
       touch-action: manipulation;
+      user-select: none;
     }
 
     .thumb-btn img {
@@ -254,14 +442,14 @@
       object-fit: contain;
       outline: 1px solid rgba(0, 0, 0, 0.08);
       outline-offset: -1px;
-      transition: transform 180ms ease;
+      transition: transform 180ms ease-out;
     }
 
-    @media (hover: hover) {
-      .thumb-btn:hover img {
-        transform: scale(1.03);
-      }
+    @media (hover: hover) and (pointer: fine) {
+      .thumb-btn:hover img { transform: scale(1.03); }
     }
+
+    .thumb-btn:active { transform: scale(0.97); }
 
     .col-title {
       min-width: 0;
@@ -271,10 +459,11 @@
     }
 
     .work-title {
-      font-size: clamp(0.92rem, 1.75vh, 1.04rem);
+      font-size: clamp(0.92rem, 1.7vh, 1.02rem);
       font-weight: 700;
       color: #121110;
-      line-height: 1.25;
+      line-height: 1.28;
+      overflow-wrap: break-word;
     }
 
     .work-note {
@@ -292,7 +481,7 @@
     }
 
     .col-dim {
-      font-size: 0.88rem;
+      font-size: 0.875rem;
       color: #2c2a28;
     }
 
@@ -303,7 +492,7 @@
     }
 
     .col-price {
-      font-size: clamp(0.9rem, 1.75vh, 1.02rem);
+      font-size: clamp(0.9rem, 1.7vh, 1rem);
       font-weight: 700;
       text-align: right;
       color: #121110;
@@ -312,27 +501,31 @@
     .sheet-footer {
       flex-shrink: 0;
       border-top: 1.5px solid #141312;
-      padding-top: clamp(0.5rem, 1.2vh, 0.85rem);
-      font-size: clamp(0.72rem, 1.3vh, 0.8rem);
+      padding-top: 0.65rem;
+      font-size: 0.78rem;
       line-height: 1.45;
     }
 
     .edition-en { margin: 0; color: #1d1b1a; }
-    .edition-ko { margin: 0.15rem 0 0; color: #54504b; font-size: 0.94em; }
+    .edition-ko { margin: 0.15rem 0 0; color: #54504b; font-size: 0.76rem; }
 
     .footer-bottom {
-      margin-top: clamp(0.4rem, 0.95vh, 0.65rem);
-      padding-top: clamp(0.35rem, 0.85vh, 0.55rem);
+      margin-top: 0.45rem;
+      padding-top: 0.4rem;
       border-top: 1px solid #ccc7bf;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
+      align-items: center;
+      gap: 0.5rem 1rem;
       flex-wrap: wrap;
     }
 
     .inquiry { margin: 0; color: #1d1b1a; }
-    .inquiry a {
+    .mail-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0.15rem 0.2rem;
       color: inherit;
       text-decoration: underline;
       text-underline-offset: 0.18em;
@@ -346,11 +539,11 @@
 
     .controls {
       flex-shrink: 0;
-      min-height: 3.6rem;
+      min-height: 3.5rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1.15rem;
+      gap: 1.1rem;
       padding-bottom: max(0.45rem, env(safe-area-inset-bottom));
       z-index: 40;
     }
@@ -369,15 +562,18 @@
       cursor: pointer;
       padding: 0;
       touch-action: manipulation;
+      user-select: none;
+      transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 120ms cubic-bezier(0.2, 0, 0, 1);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       .nav-btn:hover:not(:disabled) {
         border-color: #ffffff;
         background-color: #1d1b1b;
       }
     }
 
+    .nav-btn:not(:disabled):active { transform: scale(0.96); }
     .nav-btn:disabled { opacity: 0.28; cursor: default; }
 
     .page-indicator {
@@ -399,28 +595,72 @@
       height: 100%;
       max-height: none;
       border: none;
-      background: rgba(10, 10, 10, 0.95);
+      background: rgba(10, 10, 10, 0.96);
       color: #edeae4;
       overscroll-behavior: contain;
     }
 
-    .zoom-dialog::backdrop {
-      background: rgba(0, 0, 0, 0.82);
-    }
+    .zoom-dialog::backdrop { background: rgba(0, 0, 0, 0.84); }
 
     .zoom-wrap {
       width: 100%;
       height: 100%;
+      max-width: 64rem;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       padding: max(0.75rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+      gap: 0.65rem;
     }
 
+    .zoom-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .zoom-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .zoom-action-link {
+      min-height: 40px;
+      padding: 0 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #edeae4;
+      border: 1px solid #3c3937;
+      background: #171615;
+      touch-action: manipulation;
+      user-select: none;
+      transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 120ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .zoom-action-primary {
+      background: #981e34;
+      border-color: #c2314b;
+      color: #ffffff;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .zoom-action-link:hover { border-color: #8c857e; background: #22201f; }
+      .zoom-action-primary:hover { background: #b0243d; border-color: #e4586e; }
+    }
+
+    .zoom-action-link:active { transform: scale(0.96); }
+
     .zoom-close {
-      align-self: flex-end;
       width: 44px;
       height: 44px;
-      background: rgba(22, 21, 21, 0.9);
+      background: #171615;
       border: 1px solid #3c3937;
       color: #edeae4;
       font-size: 1.5rem;
@@ -429,6 +669,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
     }
 
     .zoom-stage {
@@ -437,7 +678,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0.75rem 0;
+      padding: 0.35rem 0;
+      touch-action: pan-y pinch-zoom;
     }
 
     .zoom-stage img {
@@ -454,7 +696,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.85rem;
       max-width: 42rem;
       width: 100%;
       margin: 0 auto;
@@ -469,6 +711,7 @@
       color: #edeae4;
       font-size: 1.35rem;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .zoom-caption {
@@ -484,46 +727,94 @@
     }
 
     .zoom-caption-meta {
-      margin-top: 0.2rem;
+      margin-top: 0.18rem;
       font-size: 0.82rem;
       color: #bdb7b0;
       font-variant-numeric: tabular-nums;
     }
 
     .zoom-caption-medium {
-      margin-top: 0.18rem;
+      margin-top: 0.15rem;
       font-size: 0.78rem;
-      color: #969089;
+      color: #9b958e;
       word-break: keep-all;
     }
 
     @media (max-width: 720px) {
-      .slide { padding: 3.6rem 0.65rem 0.25rem; }
+      .slide { padding: 0.5rem 0.65rem; }
       .table-head {
-        grid-template-columns: 1.8rem 4.8rem minmax(0, 1fr) 5.5rem;
-        column-gap: 0.6rem;
+        grid-template-columns: 1.75rem 4.35rem minmax(0, 1fr) 5.35rem;
+        column-gap: 0.55rem;
       }
       .th-dim, .col-dim { display: none; }
       .work-row {
-        grid-template-columns: 1.8rem 4.8rem minmax(0, 1fr) 5.5rem;
-        column-gap: 0.6rem;
+        grid-template-columns: 1.75rem 4.35rem minmax(0, 1fr) 5.35rem;
+        column-gap: 0.55rem;
+        padding: 0.55rem 0;
+      }
+      .thumb-btn {
+        height: 4.1rem;
       }
       .mobile-dim { display: block; }
       .edition-en { display: none; }
     }
 
+    @media (max-width: 359px) {
+      .table-head,
+      .work-row {
+        grid-template-columns: 1.45rem 3.65rem minmax(0, 1fr) 4.85rem;
+        column-gap: 0.4rem;
+      }
+      .thumb-btn { height: 3.5rem; }
+      .col-price { font-size: 0.84rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .slider-track, .thumb-btn img, .top-btn {
+      .slider-track, .thumb-btn img, .nav-btn {
         transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <main class="room">
-    <a class="top-btn back-link" href="../" aria-label="메인 포스터 화면으로 돌아가기">←</a>
-    <a class="top-btn pdf-link" href="../assets/docs/price-list.pdf" target="_blank" rel="noopener" aria-label="작품 가격표 PDF 원본 열기">PDF</a>
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+  <header class="site-topbar">
+    <a class="topbar-icon-btn" href="../" aria-label="메인 포스터 화면으로 돌아가기">←</a>
+    <nav class="topbar-nav" aria-label="전시 섹션 탐색">
+      <a class="topbar-link" href="../statement/">작가 노트</a>
+      <a class="topbar-link" href="../book/">큐레이팅북</a>
+      <a class="topbar-link" href="../portfolio/">포트폴리오</a>
+      <a class="topbar-link" href="../price/" aria-current="page">가격표</a>
+      <a class="topbar-link" href="../qr/">QR</a>
+    </nav>
+    <a class="topbar-action-btn" href="../assets/docs/price-list.pdf" target="_blank" rel="noopener" aria-label="작품 가격표 3페이지 PDF 원본 열기">PDF</a>
+  </header>
+  <script>
+    (function () {
+      var nav = document.querySelector(".topbar-nav");
+      if (!nav) return;
+      function syncNavMask() {
+        var maxScroll = nav.scrollWidth - nav.clientWidth;
+        if (maxScroll <= 2) {
+          nav.style.justifyContent = "center";
+          nav.classList.remove("is-overflow-left", "is-overflow-right");
+          return;
+        }
+        nav.style.justifyContent = "flex-start";
+        nav.classList.toggle("is-overflow-left", nav.scrollLeft > 3);
+        nav.classList.toggle("is-overflow-right", nav.scrollLeft < maxScroll - 3);
+      }
+      var cur = nav.querySelector('[aria-current="page"]');
+      if (cur && nav.scrollWidth > nav.clientWidth + 2) {
+        nav.scrollLeft = Math.max(0, cur.offsetLeft - (nav.clientWidth - cur.clientWidth) / 2);
+      }
+      syncNavMask();
+      nav.addEventListener("scroll", syncNavMask, { passive: true });
+      window.addEventListener("resize", syncNavMask);
+    })();
+  </script>
 
+  <main class="room" id="main-content">
     <div class="slider-viewport" id="slider-viewport">
       <div class="slider-track" id="slider-track">
         <section class="slide" aria-label="작품 가격표 1 / 3 페이지 (01–04)">
@@ -547,7 +838,7 @@
             <ol class="work-list">
               <li class="work-row">
                 <span class="col-no">01</span>
-                <button type="button" class="thumb-btn" data-index="0" aria-label="01. Flesh on Sale 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="0" aria-label="01. Flesh on Sale 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" decoding="sync" />
                 </button>
                 <div class="col-title">
@@ -559,7 +850,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">02</span>
-                <button type="button" class="thumb-btn" data-index="1" aria-label="02. Live (Set of 3) 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="1" aria-label="02. Live (Set of 3) 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w02.webp" width="1050" height="1400" alt="02. Live (Set of 3)" decoding="sync" />
                 </button>
                 <div class="col-title">
@@ -571,7 +862,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">03</span>
-                <button type="button" class="thumb-btn" data-index="2" aria-label="03. Neighbor 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="2" aria-label="03. Neighbor 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w03.webp" width="1050" height="1400" alt="03. Neighbor" decoding="sync" />
                 </button>
                 <div class="col-title">
@@ -583,7 +874,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">04</span>
-                <button type="button" class="thumb-btn" data-index="3" aria-label="04. Promenade 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="3" aria-label="04. Promenade 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w04.webp" width="1050" height="1400" alt="04. Promenade" decoding="sync" />
                 </button>
                 <div class="col-title">
@@ -599,14 +890,14 @@
               <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
               <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
               <div class="footer-bottom">
-                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a class="mail-link" href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
                 <span class="sheet-page-num">1 / 3</span>
               </div>
             </footer>
           </article>
         </section>
 
-        <section class="slide" aria-label="작품 가격표 2 / 3 페이지 (05–08)">
+        <section class="slide" inert aria-label="작품 가격표 2 / 3 페이지 (05–08)">
           <article class="sheet">
             <header class="sheet-header">
               <div class="header-brand">
@@ -627,7 +918,7 @@
             <ol class="work-list" start="5">
               <li class="work-row">
                 <span class="col-no">05</span>
-                <button type="button" class="thumb-btn" data-index="4" aria-label="05. Daycare 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="4" aria-label="05. Daycare 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w05.webp" width="965" height="711" alt="05. Daycare" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -639,7 +930,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">06</span>
-                <button type="button" class="thumb-btn" data-index="5" aria-label="06. Incubator 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="5" aria-label="06. Incubator 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w06.webp" width="857" height="1400" alt="06. Incubator" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -651,7 +942,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">07</span>
-                <button type="button" class="thumb-btn" data-index="6" aria-label="07. Return to Sender 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="6" aria-label="07. Return to Sender 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w07.webp" width="818" height="696" alt="07. Return to Sender" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -663,7 +954,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">08</span>
-                <button type="button" class="thumb-btn" data-index="7" aria-label="08. Jackson Pollock 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="7" aria-label="08. Jackson Pollock 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w08.webp" width="1400" height="1050" alt="08. Jackson Pollock" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -679,14 +970,14 @@
               <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
               <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
               <div class="footer-bottom">
-                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a class="mail-link" href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
                 <span class="sheet-page-num">2 / 3</span>
               </div>
             </footer>
           </article>
         </section>
 
-        <section class="slide" aria-label="작품 가격표 3 / 3 페이지 (09–12)">
+        <section class="slide" inert aria-label="작품 가격표 3 / 3 페이지 (09–12)">
           <article class="sheet">
             <header class="sheet-header">
               <div class="header-brand">
@@ -707,7 +998,7 @@
             <ol class="work-list" start="9">
               <li class="work-row">
                 <span class="col-no">09</span>
-                <button type="button" class="thumb-btn" data-index="8" aria-label="09. Off Duty 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="8" aria-label="09. Off Duty 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w09.webp" width="1050" height="1400" alt="09. Off Duty" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -719,7 +1010,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">10</span>
-                <button type="button" class="thumb-btn" data-index="9" aria-label="10. Dining Room 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="9" aria-label="10. Dining Room 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w10.webp" width="1050" height="1400" alt="10. Dining Room" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -731,7 +1022,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">11</span>
-                <button type="button" class="thumb-btn" data-index="10" aria-label="11. VIP Seat 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="10" aria-label="11. VIP Seat 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w11.webp" width="818" height="1088" alt="11. VIP Seat" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -743,7 +1034,7 @@
               </li>
               <li class="work-row">
                 <span class="col-no">12</span>
-                <button type="button" class="thumb-btn" data-index="11" aria-label="12. Valet 작품 이미지 및 해설 크게 보기">
+                <button type="button" class="thumb-btn" data-index="11" aria-label="12. Valet 작품 확대 및 소장 문의 보기">
                   <img src="../assets/price/w12.webp" width="1400" height="1050" alt="12. Valet" decoding="async" />
                 </button>
                 <div class="col-title">
@@ -759,7 +1050,7 @@
               <p class="edition-en">All works are archival pigment prints, Edition of 3 + 1 AP (unframed, produced upon order).</p>
               <p class="edition-ko">전 작품 아카이벌 피그먼트 프린트, 3점 한정 에디션 (액자 미포함 · 주문 제작)</p>
               <div class="footer-bottom">
-                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
+                <p class="inquiry">Inquiry / 작품 문의: <strong>THANA</strong> (<a class="mail-link" href="mailto:thana.nowhere@gmail.com">thana.nowhere@gmail.com</a>)</p>
                 <span class="sheet-page-num">3 / 3</span>
               </div>
             </footer>
@@ -777,7 +1068,13 @@
 
   <dialog class="zoom-dialog" id="zoom-dialog" aria-label="작품 확대 보기">
     <div class="zoom-wrap">
-      <button type="button" class="zoom-close" id="zoom-close" aria-label="확대 창 닫기">×</button>
+      <div class="zoom-top">
+        <div class="zoom-top-actions">
+          <a class="zoom-action-link" id="zoom-story-link" href="../portfolio/#work-01">작품 해설 보기</a>
+          <a class="zoom-action-link zoom-action-primary" id="zoom-inquiry-link" href="mailto:thana.nowhere@gmail.com">소장 문의</a>
+        </div>
+        <button type="button" class="zoom-close" id="zoom-close" aria-label="확대 창 닫기">×</button>
+      </div>
       <div class="zoom-stage" id="zoom-stage">
         <img id="zoom-img" src="../assets/price/w01.webp" width="971" height="385" alt="01. Flesh on Sale" loading="lazy" />
       </div>
@@ -795,7 +1092,7 @@
 
   <script>
     (function () {
-      var WORKS = [{"no": "01", "title": "Flesh on Sale", "dim": "1800 × 600 mm", "price": "KRW 1,000,000", "medium": "매개물: 냉장 쇼케이스 유리, 진공 압축 비닐, 마젠타빛 조명", "src": "../assets/price/w01.webp"}, {"no": "02", "title": "Live (Set of 3)", "dim": "297 × 420 mm (each)", "price": "KRW 800,000", "medium": "매개물: 방범용 감시 카메라 렌즈와 4분할 모니터 액정", "src": "../assets/price/w02.webp"}, {"no": "03", "title": "Neighbor", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "매개물: 마름모꼴 철조망", "src": "../assets/price/w03.webp"}, {"no": "04", "title": "Promenade", "dim": "1500 × 2000 mm", "price": "KRW 1,600,000", "medium": "매개물: 콘크리트 지하 통로와 노출 백열전구 불빛", "src": "../assets/price/w04.webp"}, {"no": "05", "title": "Daycare", "dim": "594 × 841 mm", "price": "KRW 600,000", "medium": "매개물: 어린이 도서관의 반투명 유리 난간", "src": "../assets/price/w05.webp"}, {"no": "06", "title": "Incubator", "dim": "297 × 420 mm", "price": "KRW 300,000", "medium": "매개물: 공공 비상용품 보관함의 투명 강화 유리창", "src": "../assets/price/w06.webp"}, {"no": "07", "title": "Return to Sender", "dim": "1600 × 1200 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 폐건물 현관의 녹슨 우편함과 우편물", "src": "../assets/price/w07.webp"}, {"no": "08", "title": "Jackson Pollock", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "유기된 사물: 창고 외벽에 걸린 추상 회화 두 점과 파란 쓰레기통", "src": "../assets/price/w08.webp"}, {"no": "09", "title": "Off Duty", "dim": "1200 × 1600 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 공원 내 투명 유리 흡연 부스 안의 파란색 대걸레", "src": "../assets/price/w09.webp"}, {"no": "10", "title": "Dining Room", "dim": "700 × 920 mm", "price": "KRW 700,000", "medium": "유기된 사물: 잔디밭 위 하얀 야외 테이블과 의자들", "src": "../assets/price/w10.webp"}, {"no": "11", "title": "VIP Seat", "dim": "420 × 594 mm", "price": "KRW 450,000", "medium": "유기된 사물: 야외 장미 정원에 투기된 사무용 의자", "src": "../assets/price/w11.webp"}, {"no": "12", "title": "Valet", "dim": "900 × 670 mm", "price": "KRW 700,000", "medium": "유기된 사물: 방범 철창 아래 멈춰 선 검은색 구형 벤츠", "src": "../assets/price/w12.webp"}];
+      var WORKS = [{"no": "01", "title": "Flesh on Sale", "dim": "1800 × 600 mm", "price": "KRW 1,000,000", "medium": "매개물: 냉장 쇼케이스 유리, 진공 압축 비닐, 마젠타빛 조명", "src": "../assets/price/w01.webp", "portfolioHref": "../portfolio/#work-01", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2001.%20Flesh%20on%20Sale&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2001.%20Flesh%20on%20Sale%0A-%20%EA%B7%9C%EA%B2%A9%3A%201800%20%C3%97%20600%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C000%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "02", "title": "Live (Set of 3)", "dim": "297 × 420 mm (each)", "price": "KRW 800,000", "medium": "매개물: 방범용 감시 카메라 렌즈와 4분할 모니터 액정", "src": "../assets/price/w02.webp", "portfolioHref": "../portfolio/#work-02", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2002.%20Live%20%28Set%20of%203%29&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2002.%20Live%20%28Set%20of%203%29%0A-%20%EA%B7%9C%EA%B2%A9%3A%20297%20%C3%97%20420%20mm%20%28each%29%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20800%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "03", "title": "Neighbor", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "매개물: 마름모꼴 철조망", "src": "../assets/price/w03.webp", "portfolioHref": "../portfolio/#work-03", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2003.%20Neighbor&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2003.%20Neighbor%0A-%20%EA%B7%9C%EA%B2%A9%3A%20900%20%C3%97%201200%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C000%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "04", "title": "Promenade", "dim": "1500 × 2000 mm", "price": "KRW 1,600,000", "medium": "매개물: 콘크리트 지하 통로와 노출 백열전구 불빛", "src": "../assets/price/w04.webp", "portfolioHref": "../portfolio/#work-04", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2004.%20Promenade&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2004.%20Promenade%0A-%20%EA%B7%9C%EA%B2%A9%3A%201500%20%C3%97%202000%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C600%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "05", "title": "Daycare", "dim": "594 × 841 mm", "price": "KRW 600,000", "medium": "매개물: 어린이 도서관의 반투명 유리 난간", "src": "../assets/price/w05.webp", "portfolioHref": "../portfolio/#work-05", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2005.%20Daycare&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2005.%20Daycare%0A-%20%EA%B7%9C%EA%B2%A9%3A%20594%20%C3%97%20841%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20600%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "06", "title": "Incubator", "dim": "297 × 420 mm", "price": "KRW 300,000", "medium": "매개물: 공공 비상용품 보관함의 투명 강화 유리창", "src": "../assets/price/w06.webp", "portfolioHref": "../portfolio/#work-06", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2006.%20Incubator&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2006.%20Incubator%0A-%20%EA%B7%9C%EA%B2%A9%3A%20297%20%C3%97%20420%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20300%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "07", "title": "Return to Sender", "dim": "1600 × 1200 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 폐건물 현관의 녹슨 우편함과 우편물", "src": "../assets/price/w07.webp", "portfolioHref": "../portfolio/#work-07", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2007.%20Return%20to%20Sender&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2007.%20Return%20to%20Sender%0A-%20%EA%B7%9C%EA%B2%A9%3A%201600%20%C3%97%201200%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C300%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "08", "title": "Jackson Pollock", "dim": "900 × 1200 mm", "price": "KRW 1,000,000", "medium": "유기된 사물: 창고 외벽에 걸린 추상 회화 두 점과 파란 쓰레기통", "src": "../assets/price/w08.webp", "portfolioHref": "../portfolio/#work-08", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2008.%20Jackson%20Pollock&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2008.%20Jackson%20Pollock%0A-%20%EA%B7%9C%EA%B2%A9%3A%20900%20%C3%97%201200%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C000%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "09", "title": "Off Duty", "dim": "1200 × 1600 mm", "price": "KRW 1,300,000", "medium": "유기된 사물: 공원 내 투명 유리 흡연 부스 안의 파란색 대걸레", "src": "../assets/price/w09.webp", "portfolioHref": "../portfolio/#work-09", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2009.%20Off%20Duty&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2009.%20Off%20Duty%0A-%20%EA%B7%9C%EA%B2%A9%3A%201200%20%C3%97%201600%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%201%2C300%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "10", "title": "Dining Room", "dim": "700 × 920 mm", "price": "KRW 700,000", "medium": "유기된 사물: 잔디밭 위 하얀 야외 테이블과 의자들", "src": "../assets/price/w10.webp", "portfolioHref": "../portfolio/#work-10", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2010.%20Dining%20Room&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2010.%20Dining%20Room%0A-%20%EA%B7%9C%EA%B2%A9%3A%20700%20%C3%97%20920%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20700%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "11", "title": "VIP Seat", "dim": "420 × 594 mm", "price": "KRW 450,000", "medium": "유기된 사물: 야외 장미 정원에 투기된 사무용 의자", "src": "../assets/price/w11.webp", "portfolioHref": "../portfolio/#work-11", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2011.%20VIP%20Seat&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2011.%20VIP%20Seat%0A-%20%EA%B7%9C%EA%B2%A9%3A%20420%20%C3%97%20594%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20450%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}, {"no": "12", "title": "Valet", "dim": "900 × 670 mm", "price": "KRW 700,000", "medium": "유기된 사물: 방범 철창 아래 멈춰 선 검은색 구형 벤츠", "src": "../assets/price/w12.webp", "portfolioHref": "../portfolio/#work-12", "mailto": "mailto:thana.nowhere@gmail.com?subject=%5BOUT%20%EC%9E%91%ED%92%88%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%5D%2012.%20Valet&body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20THANA%20%EC%9E%91%EA%B0%80%EB%8B%98.%0A%0A%EA%B0%9C%EC%9D%B8%EC%A0%84%20%E3%80%8AOUT%E3%80%8B%20%EC%B6%9C%ED%92%88%EC%9E%91%20%EC%86%8C%EC%9E%A5%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A-%20%EC%9E%91%ED%92%88%EB%AA%85%3A%2012.%20Valet%0A-%20%EA%B7%9C%EA%B2%A9%3A%20900%20%C3%97%20670%20mm%0A-%20%EA%B0%80%EA%B2%A9%3A%20KRW%20700%2C000%0A%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4."}];
       var totalPages = 3;
       var pageIndex = 0;
       var suppressClickUntil = 0;
@@ -803,39 +1100,51 @@
 
       var viewport = document.getElementById("slider-viewport");
       var track = document.getElementById("slider-track");
+      var slides = document.querySelectorAll(".slide");
       var prevBtn = document.getElementById("prev-btn");
       var nextBtn = document.getElementById("next-btn");
       var indicator = document.getElementById("page-indicator");
       var dialog = document.getElementById("zoom-dialog");
 
+      function syncUrl(openWorkNo) {
+        var url = new URL(window.location.href);
+        if (pageIndex <= 0) url.searchParams.delete("page");
+        else url.searchParams.set("page", String(pageIndex + 1));
+        url.hash = openWorkNo ? ("work-" + openWorkNo) : "";
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+
       function renderPage() {
         if (!track) return;
         track.classList.remove("is-dragging");
         track.style.transform = "translate3d(" + (-pageIndex * 100) + "%, 0, 0)";
+        slides.forEach(function (sl, idx) {
+          sl.inert = (idx !== pageIndex);
+        });
         if (prevBtn) prevBtn.disabled = pageIndex <= 0;
         if (nextBtn) nextBtn.disabled = pageIndex >= totalPages - 1;
         if (indicator) indicator.textContent = (pageIndex + 1) + " / " + totalPages;
+        if (!dialog || !dialog.open) syncUrl("");
       }
 
       function goNextPage() {
-        if (pageIndex < totalPages - 1) {
-          pageIndex += 1;
-          renderPage();
-        }
+        if (pageIndex < totalPages - 1) { pageIndex += 1; renderPage(); }
       }
-
       function goPrevPage() {
-        if (pageIndex > 0) {
-          pageIndex -= 1;
-          renderPage();
-        }
+        if (pageIndex > 0) { pageIndex -= 1; renderPage(); }
       }
 
       if (prevBtn) prevBtn.addEventListener("click", goPrevPage);
       if (nextBtn) nextBtn.addEventListener("click", goNextPage);
 
       if (viewport && track) {
-        var startX = 0, startY = 0, deltaX = 0, tracking = false, lockedHorizontal = false;
+        var startX = 0, startY = 0, startTime = 0, deltaX = 0, tracking = false, lockedHorizontal = false;
+        function resetDrag() {
+          if (!tracking) return;
+          tracking = false;
+          lockedHorizontal = false;
+          renderPage();
+        }
         viewport.addEventListener("touchstart", function (e) {
           if (e.touches.length !== 1 || (window.visualViewport && window.visualViewport.scale > 1.05)) {
             tracking = false;
@@ -843,29 +1152,25 @@
           }
           startX = e.touches[0].clientX;
           startY = e.touches[0].clientY;
+          startTime = Date.now();
           deltaX = 0;
           tracking = true;
           lockedHorizontal = false;
         }, { passive: true });
 
         viewport.addEventListener("touchmove", function (e) {
-          if (!tracking || e.touches.length !== 1) return;
+          if (!tracking) return;
+          if (e.touches.length !== 1) { resetDrag(); return; }
           var dx = e.touches[0].clientX - startX;
           var dy = e.touches[0].clientY - startY;
           if (!lockedHorizontal) {
-            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
-              tracking = false;
-              return;
-            }
-            if (Math.abs(dx) > 10) {
-              lockedHorizontal = true;
-              track.classList.add("is-dragging");
-            }
+            if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) { tracking = false; return; }
+            if (Math.abs(dx) > 10) { lockedHorizontal = true; track.classList.add("is-dragging"); }
           }
           if (lockedHorizontal) {
             deltaX = dx;
             var width = viewport.clientWidth || window.innerWidth;
-            var resist = ((pageIndex === 0 && dx > 0) || (pageIndex === totalPages - 1 && dx < 0)) ? 0.28 : 1;
+            var resist = ((pageIndex === 0 && dx > 0) || (pageIndex === totalPages - 1 && dx < 0)) ? 0.25 : 1;
             var pct = (-pageIndex * 100) + ((dx * resist) / width) * 100;
             track.style.transform = "translate3d(" + pct + "%, 0, 0)";
           }
@@ -877,23 +1182,26 @@
           if (lockedHorizontal) {
             suppressClickUntil = Date.now() + 350;
             var width = viewport.clientWidth || window.innerWidth;
-            if (deltaX < -Math.min(55, width * 0.14) && pageIndex < totalPages - 1) pageIndex += 1;
-            else if (deltaX > Math.min(55, width * 0.14) && pageIndex > 0) pageIndex -= 1;
+            var elapsed = Math.max(1, Date.now() - startTime);
+            var velocity = Math.abs(deltaX) / elapsed;
+            var threshold = Math.min(55, width * 0.14);
+            var passed = Math.abs(deltaX) > threshold || (velocity > 0.35 && Math.abs(deltaX) > 22);
+            if (passed && deltaX < 0 && pageIndex < totalPages - 1) pageIndex += 1;
+            else if (passed && deltaX > 0 && pageIndex > 0) pageIndex -= 1;
             renderPage();
           }
         }, { passive: true });
 
-        viewport.addEventListener("touchcancel", function () {
-          if (!tracking) return;
-          tracking = false;
-          renderPage();
-        }, { passive: true });
+        viewport.addEventListener("touchcancel", resetDrag, { passive: true });
+        window.addEventListener("blur", resetDrag);
       }
 
       var zoomImg = document.getElementById("zoom-img");
       var zoomTitle = document.getElementById("zoom-title");
       var zoomMeta = document.getElementById("zoom-meta");
       var zoomMedium = document.getElementById("zoom-medium");
+      var zoomStory = document.getElementById("zoom-story-link");
+      var zoomInquiry = document.getElementById("zoom-inquiry-link");
       var closeBtn = document.getElementById("zoom-close");
       var zoomPrev = document.getElementById("zoom-prev");
       var zoomNext = document.getElementById("zoom-next");
@@ -903,31 +1211,31 @@
       function showWork(idx) {
         currentWork = (idx + WORKS.length) % WORKS.length;
         var w = WORKS[currentWork];
-        if (zoomImg) {
-          zoomImg.src = w.src;
-          zoomImg.alt = w.no + ". " + w.title;
-        }
+        pageIndex = Math.floor(currentWork / 4);
+        renderPage();
+        if (zoomImg) { zoomImg.src = w.src; zoomImg.alt = w.no + ". " + w.title; }
         if (zoomTitle) zoomTitle.textContent = w.no + ". " + w.title;
         if (zoomMeta) zoomMeta.textContent = w.dim + "  ·  " + w.price;
         if (zoomMedium) zoomMedium.textContent = w.medium;
+        if (zoomStory) zoomStory.href = w.portfolioHref;
+        if (zoomInquiry) zoomInquiry.href = w.mailto;
+        syncUrl(w.no);
       }
 
       if (dialog && typeof dialog.showModal === "function") {
-        var btns = document.querySelectorAll(".thumb-btn[data-index]");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].addEventListener("click", function (e) {
+        document.querySelectorAll(".thumb-btn[data-index]").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
             if (Date.now() < suppressClickUntil) return;
             lastTrigger = e.currentTarget;
             var idx = parseInt(e.currentTarget.getAttribute("data-index"), 10);
-            showWork(idx);
             dialog.showModal();
+            showWork(idx);
             if (closeBtn) closeBtn.focus();
           });
-        }
+        });
         dialog.addEventListener("close", function () {
-          if (lastTrigger && typeof lastTrigger.focus === "function") {
-            lastTrigger.focus();
-          }
+          syncUrl("");
+          if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
         });
         if (closeBtn) closeBtn.addEventListener("click", function () { dialog.close(); });
         if (zoomPrev) zoomPrev.addEventListener("click", function () { showWork(currentWork - 1); });
@@ -935,6 +1243,26 @@
         dialog.addEventListener("click", function (e) {
           if (e.target === dialog || e.target === stage) dialog.close();
         });
+
+        // Touch swipe inside zoom stage
+        if (stage) {
+          var zsX = 0, zsY = 0, zsT = 0, zTrack = false;
+          stage.addEventListener("touchstart", function (e) {
+            if (e.touches.length !== 1) { zTrack = false; return; }
+            zsX = e.touches[0].clientX; zsY = e.touches[0].clientY; zsT = Date.now(); zTrack = true;
+          }, { passive: true });
+          stage.addEventListener("touchend", function (e) {
+            if (!zTrack || !e.changedTouches || e.changedTouches.length !== 1) return;
+            zTrack = false;
+            var dx = e.changedTouches[0].clientX - zsX;
+            var dy = e.changedTouches[0].clientY - zsY;
+            var vel = Math.abs(dx) / Math.max(1, Date.now() - zsT);
+            if (Math.abs(dx) > Math.abs(dy) && (Math.abs(dx) > 45 || (vel > 0.35 && Math.abs(dx) > 22))) {
+              if (dx < 0) showWork(currentWork + 1);
+              else showWork(currentWork - 1);
+            }
+          }, { passive: true });
+        }
       }
 
       document.addEventListener("keydown", function (e) {
@@ -947,8 +1275,36 @@
         else if (e.key === "ArrowLeft") { e.preventDefault(); goPrevPage(); }
       });
 
-      renderPage();
+      // Initial URL query/hash restore (capture hash BEFORE renderPage syncs URL)
+      var initialHash = window.location.hash;
+      var params = new URLSearchParams(window.location.search);
+      var qPage = parseInt(params.get("page") || "1", 10);
+      if (!isNaN(qPage) && qPage >= 1 && qPage <= 3) pageIndex = qPage - 1;
+
+      function openFromHash(hashStr) {
+        var m = (hashStr || "").match(/^#work-(\d{2})$/);
+        if (!m || !dialog || typeof dialog.showModal !== "function") return false;
+        var wIdx = parseInt(m[1], 10) - 1;
+        if (wIdx < 0 || wIdx >= WORKS.length) return false;
+        if (!dialog.open) dialog.showModal();
+        showWork(wIdx);
+        return true;
+      }
+
+      if (!openFromHash(initialHash)) {
+        renderPage();
+      }
+      window.addEventListener("hashchange", function () {
+        openFromHash(window.location.hash);
+      });
     })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("../sw.js").catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>

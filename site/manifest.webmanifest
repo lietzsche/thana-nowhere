@@ -1,0 +1,85 @@
+{
+  "id": "/something/",
+  "name": "THANA : SOLO PROJECT 《OUT》",
+  "short_name": "OUT · THANA",
+  "description": "아티스트 THANA 개인 사진전 《OUT》 디지털 전시 포스터·작가 노트·3D 큐레이팅북·포트폴리오·가격표 아카이브",
+  "start_url": "/something/",
+  "scope": "/something/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0e0e",
+  "theme_color": "#0e0e0e",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "art",
+    "photo",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "포트폴리오 (12점 출품작)",
+      "short_name": "Portfolio",
+      "url": "/something/portfolio/",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "큐레이팅북 (3D 북릿)",
+      "short_name": "Booklet",
+      "url": "/something/book/",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "작가 노트 (Statement)",
+      "short_name": "Statement",
+      "url": "/something/statement/",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "작품 가격표 (Price List)",
+      "short_name": "Price List",
+      "url": "/something/price/",
+      "icons": [
+        {
+          "src": "./assets/icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

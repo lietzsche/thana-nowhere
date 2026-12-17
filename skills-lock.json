@@ -7,6 +7,12 @@
       "skillPath": "skills/accessibility/SKILL.md",
       "computedHash": "88c64dead9bb55925c7b983f5fd95cfecf30bd8c076fd384cdb17019d1becd87"
     },
+    "afk": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/afk/SKILL.md",
+      "computedHash": "d1bcce55738b88dafbff71ea00b1e2dc249a438fb06b1c9f6d7aa9b2315dd473"
+    },
     "best-practices": {
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github",
@@ -36,6 +42,12 @@
       "sourceType": "github",
       "skillPath": "skills/better-layout/SKILL.md",
       "computedHash": "7e70c7891dfcc0b3eef9840b140cf4d19c72de0b55f9c4c5ced34f788a36971d"
+    },
+    "better-motion": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "computedHash": "0b1d25c25713c4b1fc8f69c843f4fd04f536074ca4d1171dd4354c2b40c77475"
     },
     "better-typography": {
       "source": "jakubkrehel/skills",
@@ -79,11 +91,11 @@
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "106acf230014cbb43ca34e6410371321b56ca742f9ee0442e8ec05bf02eb0384"
     },
-    "github-actions": {
-      "source": "callstackincubator/agent-skills",
+    "gestures": {
+      "source": "emilkowalski/skills",
       "sourceType": "github",
-      "skillPath": "skills/github-actions/SKILL.md",
-      "computedHash": "0407e0b1d5aa45f4d4acd4f0dc6742453b3ec964097cb3a5f0383e3bb74615ed"
+      "skillPath": "skills/gestures/SKILL.md",
+      "computedHash": "76810874f107a2eefdb7f7f5d6011c78858ce611b8a422dcf1a5c0282823c650"
     },
     "github-actions-templates": {
       "source": "wshobson/agents",
@@ -103,6 +115,18 @@
       "skillPath": ".agents/skills/impeccable/SKILL.md",
       "computedHash": "7779f1ecad9ecfbad47dcea77526216e20a5feb0b929bdd7234d0b783857d92d"
     },
+    "interface-review": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/interface-review/SKILL.md",
+      "computedHash": "e435e8216ad1f888205d4c2025b5d6dd3513f240484b49c40e10b2744dbd10ff"
+    },
+    "mobile-native": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "computedHash": "4d69055b3311e221ee789605f63797906dd299df8146c394560e4fe29a45e4f4"
+    },
     "pdf": {
       "source": "anthropics/skills",
       "sourceType": "github",
@@ -121,11 +145,23 @@
       "skillPath": "skills/publish-to-pages/SKILL.md",
       "computedHash": "2ff8e5ae1ce51c04c3817dfc3107c9626d09276a66289b2ca9f88041192764be"
     },
+    "pwa-development": {
+      "source": "alinaqi/maggy",
+      "sourceType": "github",
+      "skillPath": "skills/pwa-development/SKILL.md",
+      "computedHash": "2219041ce92f6361ba77eb06c9a927dc7a1ba48f40ff5132321a29c4154ebc7a"
+    },
     "seo": {
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github",
       "skillPath": "skills/seo/SKILL.md",
       "computedHash": "aa081d7ee9f44d1b09ac521051630adac2fca0e595e3d0d0ec881d0b2644676f"
+    },
+    "viewport-audit": {
+      "source": "jakubkrehel/skills",
+      "sourceType": "github",
+      "skillPath": "skills/viewport-audit/SKILL.md",
+      "computedHash": "dc5b27f88ae75088ea5bea898e4d50e486ae02e8671473ebec3095e79c6d6ab2"
     },
     "visual-explainer": {
       "source": "nicobailon/visual-explainer",

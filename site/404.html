@@ -9,6 +9,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>페이지를 찾을 수 없습니다 — OUT | THANA</title>
   <link rel="icon" type="image/svg+xml" href="/something/favicon.svg" />
+  <link rel="apple-touch-icon" href="/something/apple-touch-icon.png" />
+  <link rel="manifest" href="/something/manifest.webmanifest" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <style>
@@ -21,15 +23,13 @@
       background-color: #0e0e0e;
       color: #edeae4;
       font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-text-size-adjust: 100%;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-    ::selection {
-      background: rgba(224, 82, 104, 0.28);
-      color: #ffffff;
-    }
     :focus-visible {
-      outline: 2px solid #e05268;
+      outline: 2px solid #e4586e;
       outline-offset: 4px;
     }
     main {
@@ -41,7 +41,6 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 1.5rem;
     }
     .frame {
       max-width: 26rem;
@@ -58,7 +57,7 @@
       font-size: 0.8125rem;
       font-weight: 600;
       letter-spacing: 0.12em;
-      color: #e05268;
+      color: #e4586e;
       font-variant-numeric: tabular-nums;
     }
     h1 {
@@ -96,27 +95,24 @@
       border: 1px solid #3a3735;
       color: #edeae4;
       background-color: transparent;
-      transition: border-color 150ms ease, background-color 150ms ease;
+      touch-action: manipulation;
+      user-select: none;
+      transition: border-color 140ms ease-out, background-color 140ms ease-out, transform 120ms cubic-bezier(0.2, 0, 0, 1);
     }
     .btn-primary {
       background-color: #981e34;
       border-color: #c2314b;
       color: #ffffff;
     }
-    @media (hover: hover) {
-      .btn:hover {
-        border-color: #8c857f;
-        background-color: #1d1b1b;
-      }
-      .btn-primary:hover {
-        background-color: #b0243d;
-        border-color: #e05268;
-      }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { border-color: #8c857f; background-color: #1d1b1b; }
+      .btn-primary:hover { background-color: #b0243d; border-color: #e4586e; }
     }
+    .btn:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
-  <main>
+  <main id="main-content">
     <div class="frame">
       <p class="code">404</p>
       <h1>요청하신 전시 경로를 찾을 수 없습니다</h1>
@@ -127,5 +123,12 @@
       </div>
     </div>
   </main>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/something/sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>

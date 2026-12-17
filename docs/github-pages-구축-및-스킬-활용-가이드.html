@@ -2,7 +2,7 @@
 <html lang="ko" data-register="blueprint">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>something — GitHub Pages 디지털 전시 아카이브 구축 및 스킬 활용 가이드</title>
+<title>something — GitHub Pages 디지털 전시 아카이브 구축 및 31종 스킬 활용 가이드</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 40V24l14-8 14 8v16l-14 8-14-8Z' fill='none' stroke='%23fbbf24' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -369,53 +369,53 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
 </svg>
 <nav class="ve-toc" aria-label="섹션 탐색">
   <div>
-    <a href="#pipeline">배포 아키텍처</a>
+    <a href="#pipeline">배포·PWA 구조</a>
     <a href="#proofread">원고 추출·교정</a>
-    <a href="#skills">24개 스킬 구성</a>
-    <a href="#routes">라우트·품질 지표</a>
+    <a href="#skills">31종 스킬 체계</a>
+    <a href="#routes">라우트·전수 감사</a>
   </div>
   <span class="pos"></span>
 </nav>
 <main>
   <header id="pipeline">
-    <p class="eyebrow">something · GitHub Pages 아키텍처 매뉴얼</p>
-    <h1>외부 토큰 <span class="num">0</span>개로 정적 전시 아카이브를 자동 배포합니다</h1>
-    <p class="lead">원본 PDF·이미지를 전수 추출·교정하여 <b>검색 가능한 벡터 PDF 3종과 6개 반응형 전시 라우트</b>를 단일 파이프라인으로 서빙합니다.</p>
-    <p class="meta">저장소: lietzsche/something (PUBLIC) · URL: https://lietzsche.github.io/something/ · 설치 스킬: 24종</p>
+    <p class="eyebrow">something · GitHub Pages &amp; Offline PWA 매뉴얼</p>
+    <h1>외부 토큰 <span class="num">0</span>개로 정적 전시 아카이브와 오프라인 PWA를 자동 배포합니다</h1>
+    <p class="lead">원본 PDF·이미지를 전수 추출·교정하여 <b>검색 가능한 벡터 PDF 3종, 작품별 딥링크 아카이브, A4 QR 안내판, 오프라인 서비스 워커</b>를 단일 파이프라인으로 서빙합니다.</p>
+    <p class="meta">저장소: lietzsche/something (PUBLIC) · URL: https://lietzsche.github.io/something/ · 설치 스킬: 31종 · 실측 감사: 77개 뷰포트</p>
   </header>
 
   <figure class="ve-steps">
-    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 624px; --max: 945px" viewBox="0 0 727 216" role="img" aria-label="main 푸시 시 site 폴더만 패키징하여 GitHub Pages Fastly CDN으로 무중단 배포합니다."><g><path class="ve-e" data-s="1" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="1" x="218" y="39">push 트리거</text></g><g><path class="ve-e is-hot" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">site 격리 압축</text></g><g><path class="ve-e is-hot" data-s="3" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="3" x="622" y="113">deploy-pages</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M156 168H544"/><text class="ve-el" data-s="4" x="350" y="159">HTTPS 응답</text></g><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M156 168H544')"/><g class="ve-n" data-ref="git" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub main</text><text class="sub" x="70" y="46">site/ 변경 푸시</text></g><g class="ve-n is-key" data-ref="gha" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub Actions</text><text class="sub" x="70" y="46">deploy.yml</text></g><g class="ve-n" data-ref="art" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Pages Artifact</text><text class="sub" x="70" y="46">path: ./site</text></g><g class="ve-n is-key" data-ref="cdn" data-s="4" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub Pages CDN</text><text class="sub" x="70" y="46">Auto HTTPS · ETag</text></g><g class="ve-n" data-ref="qr" data-s="4" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">관람객 QR 접속</text><text class="sub" x="70" y="46">모바일·데스크톱</text></g></svg></div>
+    <div class="frame"><svg class="ve-svg ve-flow" style="--min: 624px; --max: 945px" viewBox="0 0 727 216" role="img" aria-label="main 푸시 시 site 폴더만 패키징해 GitHub Pages CDN과 오프라인 서비스 워커로 배포합니다."><g><path class="ve-e" data-s="1" pathLength="1" d="M156 48H280"/><text class="ve-el" data-s="1" x="218" y="39">push 트리거</text></g><g><path class="ve-e is-hot" data-s="2" pathLength="1" d="M420 48H544"/><text class="ve-el" data-s="2" x="482" y="39">site 격리 압축</text></g><g><path class="ve-e is-hot" data-s="3" pathLength="1" d="M614 80V136"/><text class="ve-el r" data-s="3" x="622" y="113">deploy-pages</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M544 168H420"/><text class="ve-el" data-s="4" x="482" y="159">프리캐시·SWR</text></g><g><path class="ve-e" data-s="4" pathLength="1" d="M280 168H156"/><text class="ve-el" data-s="4" x="218" y="159">무중단 응답</text></g><circle class="ve-tok" data-s="1" r="5" style="offset-path: path('M156 48H280')"/><circle class="ve-tok" data-s="2" r="5" style="offset-path: path('M420 48H544')"/><circle class="ve-tok" data-s="3" r="5" style="offset-path: path('M614 80V136')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M544 168H420')"/><circle class="ve-tok" data-s="4" r="5" style="offset-path: path('M280 168H156')"/><g class="ve-n" data-ref="git" data-s="1" transform="translate(16 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub main</text><text class="sub" x="70" y="46">site/ 변경 푸시</text></g><g class="ve-n is-key" data-ref="gha" data-s="2" transform="translate(280 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub Actions</text><text class="sub" x="70" y="46">deploy.yml</text></g><g class="ve-n" data-ref="art" data-s="3" transform="translate(544 16)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">Pages Artifact</text><text class="sub" x="70" y="46">path: ./site</text></g><g class="ve-n is-key" data-ref="cdn" data-s="4" transform="translate(544 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">GitHub Pages CDN</text><text class="sub" x="70" y="46">Auto HTTPS · ETag</text></g><g class="ve-n is-key" data-ref="pwa" data-s="4" transform="translate(280 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">오프라인 PWA 캐시</text><text class="sub" x="70" y="46">sw.js · 지하 음영 대비</text></g><g class="ve-n" data-ref="qr" data-s="4" transform="translate(16 136)"><rect class="sh" width="140" height="64" rx="6"/><text x="70" y="25">관람객·컬렉터 접속</text><text class="sub" x="70" y="46">딥링크 · A4 안내판</text></g></svg></div>
     <div class="ve-player">
       <ol class="ve-cap">
         <li data-n="1/4">main 브랜치에 site/ 변경이 푸시되면 deploy.yml이 실행됩니다 (문서·스킬 변경은 paths-ignore로 생략).</li>
         <li data-n="2/4">upload-pages-artifact가 ./site 디렉터리만 격리 패키징하여 .agents·docs 노출과 Jekyll 필터링을 차단합니다.</li>
         <li data-n="3/4">내장 GITHUB_TOKEN 권한만으로 외부 API 시크릿 없이 actions/deploy-pages가 배포를 완료합니다.</li>
-        <li data-n="4/4">관람객이 전시장 QR을 스캔하면 Fastly CDN이 WebP 포스터·3D 북릿·벡터 PDF를 즉시 응답합니다.</li>
+        <li data-n="4/4">지하 전시장(클럽 춘희) 관람객이 QR을 스캔하면 서비스 워커(sw.js)가 코어 HTML·서체·이미지를 캐싱해 통신 음영에서도 끊김 없이 작동합니다.</li>
       </ol>
       <button type="button" data-go="-1" aria-label="이전 단계">‹</button>
       <button type="button" data-play aria-label="순서 재생">Play</button>
       <input type="range" min="1" max="4" value="4" aria-label="단계 이동">
       <button type="button" data-go="1" aria-label="다음 단계">›</button>
     </div>
-    <figcaption><span class="fig-n">Fig. 1</span><span class="ve-ref" data-ref="art" tabindex="0">Pages Artifact</span>가 <code>./site</code>만 분리 배포하므로 저장소 루트의 에이전트 규칙과 문서는 웹에 노출되지 않습니다.</figcaption>
+    <figcaption><span class="fig-n">Fig. 1</span><span class="ve-ref" data-ref="art" tabindex="0">Pages Artifact</span>가 <code>./site</code>만 분리 배포하고 <span class="ve-ref" data-ref="pwa" tabindex="0">오프라인 PWA 캐시</span>가 지하 전시장 네트워크 단절을 방어합니다.</figcaption>
   </figure>
 
   <div class="kpis">
     <div class="kpi">
       <span class="ve-label">메인 포스터 용량 절감</span>
       <span class="val"><span data-count="76">76</span><span class="unit">%</span></span>
-      <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="원본 JPG 650KB에서 WebP 157KB로 76% 감소"><text y="12">원본 JPG</text><rect x="84" y="5" width="100" height="14" rx="2"/><text x="192" y="12">650 KB</text><text y="40">신규 WebP</text><rect class="hot" x="84" y="33" width="24.15" height="14" rx="2"/><text x="116.15" y="40">157 KB</text></svg>
+      <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="원본 JPG 650KB에서 WebP 157KB로 76% 감소"><text y="12">원본 JPG</text><rect x="68" y="5" width="116" height="14" rx="2"/><text x="192" y="12">650 KB</text><text y="40">신규 WebP</text><rect class="hot" x="68" y="33" width="28.02" height="14" rx="2"/><text x="104.02" y="40">157 KB</text></svg>
     </div>
     <div class="kpi">
       <span class="ve-label">스테이트먼트 PDF 경량화</span>
       <span class="val"><span data-count="78">78</span><span class="unit">%</span></span>
-      <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="래스터 PDF 1.5MB에서 벡터 PDF 0.3MB로 78% 감소"><text y="12">래스터 PDF</text><rect x="84" y="5" width="100" height="14" rx="2"/><text x="192" y="12">1.5 MB</text><text y="40">벡터 PDF</text><rect class="hot" x="84" y="33" width="20" height="14" rx="2"/><text x="112" y="40">0.3 MB</text></svg>
+      <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="래스터 PDF 1.5MB에서 벡터 PDF 0.3MB로 78% 감소"><text y="12">래스터 PDF</text><rect x="68" y="5" width="116" height="14" rx="2"/><text x="192" y="12">1.5 MB</text><text y="40">벡터 PDF</text><rect class="hot" x="68" y="33" width="23.2" height="14" rx="2"/><text x="99.2" y="40">0.3 MB</text></svg>
     </div>
     <div class="kpi">
-      <span class="ve-label">전수 교정 건수</span>
-      <span class="val"><span data-count="12">12</span><span class="unit">건</span></span>
-      <svg class="ve-bars" viewBox="0 0 240 52" role="img" aria-label="큐레이팅북 9건, 스테이트먼트 3건 교정 완료"><text y="12">북릿 교정</text><rect class="hot" x="84" y="5" width="75" height="14" rx="2"/><text x="167" y="12">9건</text><text y="40">노트 교정</text><rect x="84" y="33" width="25" height="14" rx="2"/><text x="117" y="40">3건</text></svg>
+      <span class="ve-label">77개 뷰포트 감사 통과율</span>
+      <span class="val"><span data-count="100">100</span><span class="unit">%</span></span>
+      <svg class="ve-waffle" viewBox="0 0 170 100" role="img" aria-label="7개 라우트 × 11개 뷰포트 77개 조합 100% 무결점 통과"><rect x="0" y="0" width="100" height="100" fill="url(#ve-w-on)"/></svg>
     </div>
   </div>
 
@@ -475,14 +475,14 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
           </tbody>
         </table>
       </div>
-      <figcaption><span class="fig-n">Fig. 2</span>교정된 단일 데이터셋에서 웹 HTML 6종과 텍스트 검색 가능한 벡터 PDF 3종을 동시에 생성해 불일치를 원천 차단했습니다.</figcaption>
+      <figcaption><span class="fig-n">Fig. 2</span>교정된 단일 데이터셋에서 웹 HTML과 텍스트 검색 가능한 벡터 PDF 3종을 동시에 생성해 불일치를 원천 차단했습니다.</figcaption>
     </figure>
   </section>
 
   <section id="skills">
     <div class="sec-head">
       <p class="ve-label caps">스킬 체계</p>
-      <h2>24개 에이전트 스킬이 문서 추출·디자인·웹 품질 감사·Pages 배포를 분담합니다</h2>
+      <h2>31개 에이전트 스킬이 원고 추출·뷰포트 실측·모바일 제스처·오프라인 PWA·배포를 분담합니다</h2>
     </div>
     <figure>
       <div class="ve-table">
@@ -490,65 +490,65 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
           <thead>
             <tr>
               <th>영역</th>
-              <th>설치된 스킬</th>
+              <th>설치된 스킬 (총 31종)</th>
               <th>적용 결과</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>문서·PDF 처리</td>
-              <td><code>pdf</code> · <code>find-skills</code></td>
-              <td>래스터 PDF 텍스트 0자 한계를 해결하고 검색 가능 벡터 PDF 3종(총 3.24MB) 생성</td>
+              <td>자율 실행·문서·PDF (5종)</td>
+              <td><code>afk</code> · <code>find-skills</code> · <code>pdf</code> · <code>visual-explainer</code> · <code>handoff</code></td>
+              <td>래스터 PDF 텍스트 0자 한계를 해결하고 검색 가능 벡터 PDF 3종(총 3.24MB) 및 시각 매뉴얼 생성</td>
             </tr>
             <tr>
-              <td>GitHub Pages·CI</td>
+              <td>GitHub Pages·CI (3종)</td>
               <td><code>publish-to-pages</code> · <code>github-actions-templates</code> · <code>create-github-action-workflow-specification</code></td>
               <td>외부 시크릿 없는 <code>actions/deploy-pages@v4</code> 워크플로 및 서브패스 라우팅 구성</td>
             </tr>
             <tr>
-              <td>디자인·타이포그래피</td>
-              <td><code>frontend-design</code> · <code>impeccable</code> · <code>better-typography</code> · <code>better-colors</code> · <code>better-layout</code> · <code>better-ui</code> · <code>better-writing</code></td>
-              <td>암실·무광 프루프 시트 토큰(AA 명암비 5.4:1 확보), Pretendard Variable, <code>impeccable detect</code> 경고 0건 통과</td>
+              <td>디자인·모바일·제스처·뷰포트 (15종)</td>
+              <td><code>frontend-design</code> · <code>impeccable</code> · <code>interface-review</code> · <code>viewport-audit</code> · <code>mobile-native</code> · <code>gestures</code> · <code>web-design-guidelines</code> · <code>better-interface</code> · <code>better-accessibility</code> · <code>better-colors</code> · <code>better-layout</code> · <code>better-motion</code> · <code>better-typography</code> · <code>better-ui</code> · <code>better-writing</code></td>
+              <td>77개 뷰포트 실측으로 <code>320×568</code>·가로 모드 겹침 해소, 속도 감지 스와이프, 비활성 슬라이드 <code>inert</code> 보호, <code>impeccable detect</code> 경고 0건 통과</td>
             </tr>
             <tr>
-              <td>성능·접근성·SEO</td>
-              <td><code>web-quality-audit</code> · <code>core-web-vitals</code> · <code>performance</code> · <code>accessibility</code> · <code>better-accessibility</code> · <code>seo</code> · <code>best-practices</code> · <code>web-design-guidelines</code> · <code>webapp-testing</code></td>
-              <td>WebP <code>fetchpriority="high"</code>, Speculation Rules 프리렌더링, <code>aria-live</code>, 포커스 복원 <code>&lt;dialog&gt;</code>, <code>ExhibitionEvent</code> JSON-LD 적용</td>
+              <td>성능·PWA·접근성·SEO (8종)</td>
+              <td><code>web-quality-audit</code> · <code>core-web-vitals</code> · <code>performance</code> · <code>pwa-development</code> · <code>accessibility</code> · <code>seo</code> · <code>best-practices</code> · <code>webapp-testing</code></td>
+              <td>오프라인 PWA(<code>manifest.webmanifest</code>, <code>sw.js</code>), Speculation Rules, View Transitions, <code>ExhibitionEvent</code>·<code>ImageGallery</code> JSON-LD 적용</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <figcaption><span class="fig-n">Fig. 3</span>모든 스킬은 <code>.agents/skills/</code>와 <code>skills-lock.json</code>에 고정되어 이후 유지보수 세션에서도 동일하게 작동합니다.</figcaption>
+      <figcaption><span class="fig-n">Fig. 3</span>모든 31종 스킬은 <code>.agents/skills/</code>와 <code>skills-lock.json</code>에 1:1 고정되어 이후 세션에서도 동일하게 작동합니다.</figcaption>
     </figure>
   </section>
 
   <section id="routes">
     <div class="sec-head">
-      <p class="ve-label caps">라우트 맵</p>
-      <h2>미연결 상태였던 PORTFOLIO 코너까지 완성해 4개 포스터 QR이 모두 작동합니다</h2>
+      <p class="ve-label caps">라우트·관람 동선</p>
+      <h2>통합 상단 바와 작품별 딥링크로 포스터·해설·가격표·5종 A4 QR 허브가 유기적으로 연결됩니다</h2>
     </div>
     <figure>
       <div class="cases">
         <div class="case" data-st="ok">
-          <span class="chip ok">좌상단 QR</span>
+          <span class="chip ok">좌상단 QR · 딥링크</span>
           <h3>/price/ — 가격표</h3>
-          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="3페이지 스와이프 가격표 및 라이트박스" role="img">
+          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="3페이지 반응형 가격표 및 딥링크 라이트박스" role="img">
             <path class="ve-e is-st" d="M86 64H148"/>
             <g class="ve-n" transform="translate(12, 42)"><rect class="sh" width="74" height="44" rx="5"/><text x="37" y="22">3P 시트</text></g>
-            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">확대·PDF</text></g>
+            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">#work 문의</text></g>
           </svg>
         </div>
         <div class="case" data-st="ok">
-          <span class="chip ok">우상단 QR · 신규</span>
+          <span class="chip ok">우상단 QR · 아카이브</span>
           <h3>/portfolio/ — 출품작</h3>
-          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="12점 섹션별 포트폴리오 아카이브" role="img">
+          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="12점 섹션별 포트폴리오 아카이브 및 소장 문의" role="img">
             <path class="ve-e is-st" d="M86 64H148"/>
-            <g class="ve-n" transform="translate(12, 42)"><rect class="sh" width="74" height="44" rx="5"/><text x="37" y="22">12점 격자</text></g>
-            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">해설 리더</text></g>
+            <g class="ve-n" transform="translate(12, 42)"><rect class="sh" width="74" height="44" rx="5"/><text x="37" y="22">12점 필터</text></g>
+            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">해설·문의</text></g>
           </svg>
         </div>
         <div class="case" data-st="ok">
-          <span class="chip ok">좌하단 QR · 개선</span>
+          <span class="chip ok">좌하단 QR · 웹 조판</span>
           <h3>/statement/ — 작가 노트</h3>
           <svg class="ve-mini" viewBox="0 0 240 128" aria-label="반응형 웹 조판 스테이트먼트 및 벡터 PDF" role="img">
             <path class="ve-e is-st" d="M86 64H148"/>
@@ -557,16 +557,16 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
           </svg>
         </div>
         <div class="case" data-st="ok">
-          <span class="chip ok">우하단 QR · 교정</span>
-          <h3>/book/ — 3D 북릿</h3>
-          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="3D 플립북 및 교정본 벡터 PDF" role="img">
+          <span class="chip ok">우하단 QR · 5종 인쇄</span>
+          <h3>/book/ &amp; /qr/ — 도록·안내판</h3>
+          <svg class="ve-mini" viewBox="0 0 240 128" aria-label="3D 플립북 및 5종 경로 A4 QR 안내판" role="img">
             <path class="ve-e is-st" d="M86 64H148"/>
             <g class="ve-n" transform="translate(12, 42)"><rect class="sh" width="74" height="44" rx="5"/><text x="37" y="22">3D 플립북</text></g>
-            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">교정 PDF</text></g>
+            <g class="ve-n is-st" transform="translate(148, 42)"><rect class="sh" width="80" height="44" rx="5"/><text x="40" y="22">A4 안내판</text></g>
           </svg>
         </div>
       </div>
-      <figcaption><span class="fig-n">Fig. 4</span>전시장 인쇄용 및 온라인 공유용 메인 접속 QR은 <code>/qr/</code>에서 다크 PNG·인쇄용 PNG·벡터 SVG로 제공됩니다.</figcaption>
+      <figcaption><span class="fig-n">Fig. 4</span><code>/qr/</code>에서 5개 경로별 고해상도 PNG·SVG를 내려받거나 전시장 비치용 A4 안내판을 즉시 인쇄할 수 있습니다.</figcaption>
     </figure>
   </section>
 
@@ -580,6 +580,8 @@ summary { cursor: pointer; font: 500 var(--t-label) var(--font-mono); margin-bot
       <code>site/price/index.html</code> ·
       <code>site/portfolio/index.html</code> ·
       <code>site/qr/index.html</code> ·
+      <code>site/manifest.webmanifest</code> ·
+      <code>site/sw.js</code> ·
       <code>site/404.html</code> ·
       <code>docs/ARCHITECTURE.md</code> ·
       <code>docs/HANDOFF.md</code>
